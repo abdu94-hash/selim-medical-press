@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastering the CER Workbench — Companion to Mastering the CER</title>
+<meta name="description" content="Free companion workbench to Mastering the CER: Writing Clinical Evaluation Reports That Pass EU MDR Notified Body Review. Claims register, Article 61 pathway checker, CEP builder, sufficiency and gap map, search log, PRISMA and kappa, appraisal and weighting, equivalence checker, rates with exact confidence intervals, PPV/NPV, pooling check, benefit–risk worksheet, Article 61(10) worksheet, CER skeleton, claims-to-evidence matrix, alignment matrix and Notified Body readiness check.">
+<style>
+:root{--navy:#1F3864;--blue:#2E75B6;--amber:#B45309;--red:#A33A2E;--green:#3E7B45;--grey:#6B7685;--line:#D5DDE7;--light:#EAF1F9;--bg:#F4F6F9;--ink:#1B2430;--amberbg:#FBEEDC;--redbg:#F8E4E1;--greenbg:#E3F1E4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+header{background:var(--navy);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header .brand{flex:1;min-width:260px}
+header h1{margin:0;font:700 21px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+header p{margin:3px 0 0;font-size:13.5px;color:#C9D6EC}
+header .hbtn{background:transparent;border:1px solid #8FA8CF;color:#fff;border-radius:6px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+header .hbtn:hover{background:#2B4A80}
+.wrap{display:flex;min-height:calc(100vh - 74px)}
+nav{width:262px;background:#fff;border-right:1px solid var(--line);padding:10px 0 30px;flex-shrink:0;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 18px 7px 16px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;border-left:4px solid transparent}
+nav button:hover{background:var(--light)}
+nav button.on{border-left-color:var(--blue);background:var(--light);font-weight:600;color:var(--navy)}
+nav button small{color:var(--grey);font-weight:400;margin-left:4px}
+nav .grp{font-size:12px;font-weight:700;color:var(--navy);padding:14px 18px 4px;border-top:1px solid #EEF1F5;margin-top:6px}
+nav .grp:first-child{border-top:0;margin-top:0}
+main{flex:1;padding:22px 30px 60px;max-width:1180px;min-width:0}
+section{display:none}section.on{display:block}
+h2{color:var(--navy);margin:0 0 2px;font:700 23px/1.25 Georgia,"Times New Roman",serif}
+.ch{color:var(--blue);font-size:13.5px;margin-bottom:12px}
+.lede{max-width:820px;color:#33404F}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 16px}
+.card h3{margin:0 0 8px;font-size:15.5px;color:var(--navy)}
+.card h4{margin:12px 0 6px;font-size:14px;color:var(--navy)}
+label{display:block;font-size:13px;color:#46515E;margin:8px 0 3px}
+input,select,textarea{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #C3CDD8;border-radius:5px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+textarea{min-height:60px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:5px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;margin:6px 6px 0 0}
+.btn:hover{filter:brightness(.93)}
+.btn.alt{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.navy{background:var(--navy)}
+.btn.sm{padding:3px 8px;font-size:12.5px;margin:0}
+.btn.x{background:#fff;color:var(--red);border:1px solid #E2C2BD;padding:2px 7px;font-size:12px;margin:0}
+.bar{margin:4px 0 10px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600;font-size:12.5px;white-space:nowrap}
+td{border-bottom:1px solid #E6EBF1;padding:4px 6px;vertical-align:top}
+td input,td select,td textarea{font-size:13px;padding:4px 6px;min-width:70px}
+td textarea{min-height:34px;min-width:180px}
+td.calc{font-weight:600;white-space:nowrap;padding-top:8px}
+.out{background:var(--light);border-left:4px solid var(--blue);padding:11px 14px;border-radius:5px;margin-top:12px;white-space:pre-wrap}
+.warn{background:var(--redbg);border-left:4px solid var(--red);padding:9px 13px;border-radius:5px;margin-top:8px}
+.caution{background:var(--amberbg);border-left:4px solid var(--amber);padding:9px 13px;border-radius:5px;margin-top:8px}
+.ok{background:var(--greenbg);border-left:4px solid var(--green);padding:9px 13px;border-radius:5px;margin-top:8px}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 13px;min-width:140px}
+.kpi b{display:block;font-size:19px;color:var(--navy)}.kpi span{font-size:12px;color:var(--grey)}
+.note{font-size:12.5px;color:#5B6673}
+div.note{background:#F1F4F8;border-left:4px solid #9AA7B6;padding:9px 13px;border-radius:5px;margin-top:8px;font-size:13.5px;color:#33404F}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--light);color:var(--navy);margin-right:4px}
+.G,.cG{background:var(--greenbg)!important;color:#245A2B}.A,.cA{background:var(--amberbg)!important;color:#7A3A06}.R,.cR{background:var(--redbg)!important;color:#7E2219}
+.pill{font-weight:700;padding:2px 8px;border-radius:9px;font-size:12.5px;display:inline-block}
+.must{border-left:4px solid var(--navy);background:#F1F3F6;padding:9px 13px;border-radius:4px;margin:8px 0;font-size:14px}
+.chmap td{padding:7px 8px}
+.chmap a{cursor:pointer}
+.tile{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.tile .card{margin:0;cursor:pointer;transition:border-color .15s}
+.tile .card:hover{border-color:var(--blue)}
+.tile .card p{margin:4px 0 0;font-size:13.5px;color:#46515E}
+.align td select{min-width:58px;font-weight:700;text-align:center}
+.matrix-sum{font-weight:600}
+svg text{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.checklist label{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--ink);margin:6px 0}
+.checklist input{width:auto;margin-top:4px}
+.checklist .ref{color:var(--grey);font-size:12px;white-space:nowrap}
+footer{font-size:12.5px;color:var(--grey);padding:18px 30px;border-top:1px solid var(--line);background:#fff}
+@media (max-width:860px){.wrap{display:block}nav{width:100%;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;padding:6px}nav .grp{width:100%;padding:8px 8px 2px;border:0}nav button{width:auto;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}nav button.on{border-bottom-color:var(--blue)}main{padding:16px}.grid2{grid-template-columns:1fr}}
+@media print{header,nav,.bar,.btn,footer{display:none!important}main{padding:0}section{display:none}section.on{display:block}.card{border:0;padding:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Mastering the CER — Workbench</h1>
+    <p>Free companion to <i>Mastering the CER: Writing Clinical Evaluation Reports That Pass EU MDR Notified Body Review</i> · Hafez Selim, MD, PhD · Selim Medical Press</p>
+  </div>
+  <button class="hbtn" id="saveWork" title="Save everything you have entered to a file on your computer">Save my work</button>
+  <button class="hbtn" id="openWork" title="Open a file saved earlier">Open saved work</button>
+  <input type="file" id="openFile" accept=".json,application/json" hidden>
+</header>
+<div class="wrap">
+<nav id="nav" aria-label="Tools">
+  <div class="grp">Start here</div>
+  <button data-s="home" class="on">Overview</button>
+  <button data-s="chapters">Chapter map</button>
+  <button data-s="templates">Templates T01–T14</button>
+  <div class="grp">Planning · Ch 1–8</div>
+  <button data-s="claims">Claims register <small>T01</small></button>
+  <button data-s="pathway">Article 61 pathway checker</button>
+  <button data-s="cep">CEP builder <small>T02</small></button>
+  <button data-s="suff">Sufficiency &amp; gap map <small>T04</small></button>
+  <div class="grp">Literature lab · Ch 9–12</div>
+  <button data-s="search">Search log <small>T05</small></button>
+  <button data-s="prisma">PRISMA flow &amp; kappa <small>T06–07</small></button>
+  <button data-s="appraise">Appraisal &amp; weighting <small>T08</small></button>
+  <button data-s="equiv">Equivalence checker <small>T09</small></button>
+  <div class="grp">Analysis · Ch 13–17</div>
+  <button data-s="rates">Rates &amp; exact CIs</button>
+  <button data-s="ppv">PPV / NPV calculator</button>
+  <button data-s="synth">Pooling check &amp; ledger <small>T10</small></button>
+  <button data-s="br">Benefit–risk worksheet</button>
+  <button data-s="art6110">Article 61(10) worksheet <small>T12</small></button>
+  <div class="grp">Writing · Ch 18–19</div>
+  <button data-s="skeleton">CER skeleton <small>T13</small></button>
+  <button data-s="matrix">Claims-to-evidence matrix <small>T11</small></button>
+  <button data-s="align">Alignment matrix <small>T14</small></button>
+  <button data-s="nb">Notified Body readiness</button>
+  <div class="grp">About</div>
+  <button data-s="about">About this workbench</button>
+</nav>
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section id="home" class="on">
+  <h2>Workbench for clinical evaluation under EU MDR</h2>
+  <div class="ch">Companion to all chapters · tools follow the methods taught in the book</div>
+  <p class="lede">Each tool turns one of the book's methods into a working form: you fill it in, the tool checks it against the book's rules, and you export the result as a table or text for your own CEP or CER. Every tool opens with a worked example from one of the four case devices, so you can see a completed version before you start your own.</p>
+  <div class="caution"><b>Nothing leaves your computer.</b> All calculations run in your browser. Nothing is uploaded or stored online. Use <b>Save my work</b> (top right) to keep a file of everything you have entered, and <b>Open saved work</b> to continue later.</div>
+  <div class="tile" id="homeTiles"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>The four case devices</h3>
+    <div class="tbl"><table>
+      <tr><th>Case</th><th>Device (fictional)</th><th>Class</th><th>Teaching challenge</th></tr>
+      <tr><td>A</td><td>Vigella Hydrogel Wound Dressing — Meridian WoundTech GmbH</td><td>IIa · Rule 4</td><td>Endpoint heterogeneity; narrowing claims</td></tr>
+      <tr><td>B</td><td>Infusa NX-300 Volumetric Infusion Pump — Nordica Infusion Systems AB</td><td>IIb · Rule 12</td><td>Denominators; bench versus clinical benefit</td></tr>
+      <tr><td>C</td><td>Corvesta-H Cementless Femoral Stem — ArcorMed Orthopaedics S.r.l.</td><td>III · Rule 8</td><td>Registry bias; equivalence access; legacy transition</td></tr>
+      <tr><td>D</td><td>RadNexa PTX-Triage v2.1 — Helvia Digital Health Oy</td><td>IIb · Rule 11</td><td>Technical versus clinical performance; generalisability</td></tr>
+    </table></div>
+    <p class="note">All devices, manufacturers and data marked [SYN] are fictional teaching material. Real published sources are named as such in the book.</p>
+  </div>
+</section>
+
+<!-- ================= CHAPTER MAP ================= -->
+<section id="chapters">
+  <h2>Chapter map</h2>
+  <div class="ch">Where each chapter's "Try it" note leads</div>
+  <div class="card"><div class="tbl"><table class="chmap" id="chmap"></table></div>
+  <p class="note">Parts IV and V (Chapters 20–32: continuous evidence, special device pathways, Notified Body readiness and the full worked CERs) will add tools here as they are published.</p></div>
+</section>
+
+<!-- ================= TEMPLATES ================= -->
+<section id="templates">
+  <h2>Companion templates</h2>
+  <div class="ch">The templates named in each chapter's "What this chapter delivers" box</div>
+  <p class="lede">Download a blank template as a CSV file (opens in Excel or Google Sheets), or open the matching tool to fill it in with checks. Templates that are mostly prose download as a Markdown outline (opens in any text editor or Word).</p>
+  <div class="card"><div class="tbl"><table id="tplTable"></table></div></div>
+</section>
+
+<!-- ================= CLAIMS REGISTER ================= -->
+<section id="claims">
+  <h2>Claims register</h2>
+  <div class="ch">Chapter 2 · companion template T01 · also used in Chapters 6, 8, 15 and 19</div>
+  <p class="lede">One row per claim, with the exact wording, the type of claim, where it appears and what evidence it will need. The wording check flags words that usually need comparative or outcome data, or that Article 7 may treat as misleading.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" data-ex="A">Vigella</button> <button class="btn alt sm" data-ex="B">NX-300</button> <button class="btn alt sm" data-ex="C">Corvesta-H</button> <button class="btn alt sm" data-ex="D">RadNexa</button></div>
+    <div id="claimsGrid"></div>
+    <button class="btn" id="claimsCheck">Check wording</button>
+    <div id="claimsOut"></div>
+  </div>
+</section>
+
+<!-- ================= PATHWAY ================= -->
+<section id="pathway">
+  <h2>Article 61 pathway checker</h2>
+  <div class="ch">Chapters 1, 4 and 17 (Chapter 20 in Part IV develops the investigation decision)</div>
+  <p class="lede">Answer the questions about your device. The checker shows whether the Article 61(4) presumption of clinical investigation applies, which exemption routes are open, whether the Article 54 consultation procedure (CECP) applies, and whether Article 61(10) is worth exploring. It is a teaching aid: the notified body decides.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" data-pex="A">Vigella</button> <button class="btn alt sm" data-pex="B">NX-300</button> <button class="btn alt sm" data-pex="C">Corvesta-H</button> <button class="btn alt sm" data-pex="D">RadNexa</button> <button class="btn alt sm" data-pex="W">WoundScale</button></div>
+    <div class="grid" id="pathForm"></div>
+    <div id="pathOut"></div>
+  </div>
+</section>
+
+<!-- ================= CEP ================= -->
+<section id="cep">
+  <h2>CEP builder</h2>
+  <div class="ch">Chapter 6 · companion template T02 (CEP and CEP review checklist)</div>
+  <p class="lede">The first eight fields are the minimum content required by Annex XIV Part A Section 1(a). The remaining fields make the plan reproducible. The meter shows which legal elements are still empty.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="cepEx">Vigella CEP (condensed)</button> <button class="btn alt sm" id="cepClear">Clear</button></div>
+    <div id="cepMeter"></div>
+    <div id="cepForm"></div>
+    <button class="btn" id="cepMd">Download CEP (Markdown)</button>
+    <button class="btn alt" id="cepChk">Download CEP review checklist</button>
+  </div>
+</section>
+
+<!-- ================= SUFFICIENCY ================= -->
+<section id="suff">
+  <h2>Sufficiency and gap map</h2>
+  <div class="ch">Chapter 8 · companion template T04 (evidence sufficiency and gap assessment form)</div>
+  <p class="lede">Rate each claim on the five dimensions: G adequate, A limited, R inadequate. The book's rule is <b>no colour without a written rationale, and no amber or red without a gap-register entry</b>. The tool suggests the overall judgment and flags rows that break the rule.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="suffEx">NX-300 evidence map</button></div>
+    <div id="suffGrid"></div>
+    <button class="btn" id="suffCheck">Check map</button>
+    <div id="suffOut"></div>
+    <h4>Gap register</h4>
+    <div id="gapGrid"></div>
+  </div>
+</section>
+
+<!-- ================= SEARCH LOG ================= -->
+<section id="search">
+  <h2>Search protocol and log</h2>
+  <div class="ch">Chapter 9 · companion template T05</div>
+  <p class="lede">Build the search block by block, check the syntax, and keep the line-by-line log the notified body will ask for. The example is the real PubMed search for the Vigella state of the art, run on 10 November 2026 and reported in Chapter 9.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="srchEx">Vigella SOTA search (PubMed, 10 Nov 2026)</button></div>
+    <div class="grid">
+      <div><label>Question (PICO)</label><input id="sq" placeholder="e.g. state of the art for partial-thickness wound dressings"></div>
+      <div><label>Database and interface</label><input id="sdb" placeholder="e.g. PubMed (MEDLINE)"></div>
+      <div><label>Date run</label><input id="sdate" type="date"></div>
+      <div><label>Searcher</label><input id="swho"></div>
+    </div>
+    <h4>Search blocks</h4>
+    <div id="blockGrid"></div>
+    <button class="btn" id="srchCombine">Combine blocks with AND</button>
+    <button class="btn alt" id="srchCheck">Check syntax</button>
+    <div id="srchOut"></div>
+    <h4>Search log</h4>
+    <div id="logGrid"></div>
+    <button class="btn" id="srchMd">Download protocol and log (Markdown)</button>
+  </div>
+</section>
+
+<!-- ================= PRISMA & KAPPA ================= -->
+<section id="prisma">
+  <h2>PRISMA flow and screening agreement</h2>
+  <div class="ch">Chapter 10 · companion templates T06–T07 (screening tracker, extraction sheet, flow diagram)</div>
+  <p class="lede">Enter the counts. The tool works out the boxes that follow from them, checks that the numbers add up, and draws a PRISMA-style flow diagram you can download. Below it, the agreement calculator gives Cohen's kappa for two screeners.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="prEx">Vigella SOTA layer (Fig. 10.1)</button></div>
+    <h3>Identification</h3>
+    <div id="dbGrid"></div>
+    <div class="grid">
+      <div><label>Duplicates removed</label><input type="number" min="0" id="prDup"></div>
+      <div><label>Records excluded at title/abstract</label><input type="number" min="0" id="prEx1"></div>
+      <div><label>Full texts not retrieved</label><input type="number" min="0" id="prNR"></div>
+      <div><label>Reports included from searches (you enter)</label><input type="number" min="0" id="prIncRep"></div>
+      <div><label>Records from other sources (e.g. manufacturer data)</label><input type="number" min="0" id="prOther"></div>
+      <div><label>Description of other sources</label><input id="prOtherTxt" placeholder="e.g. 1 report (case series, n = 27)"></div>
+      <div><label>Studies included in total</label><input type="number" min="0" id="prStudies"></div>
+      <div><label>Role breakdown (optional)</label><input id="prRoles" placeholder="e.g. SOTA 38 · DEVICE 1"></div>
+    </div>
+    <h4>Full-text exclusions, with reasons</h4>
+    <div id="exGrid"></div>
+    <div id="prOut"></div>
+    <div id="prSvg" style="margin-top:12px;overflow-x:auto"></div>
+    <button class="btn" id="prDl">Download diagram (SVG)</button>
+    <button class="btn alt" id="trkDl">Blank screening tracker (CSV)</button>
+    <button class="btn alt" id="extDl">Blank extraction sheet (CSV)</button>
+  </div>
+  <div class="card">
+    <h3>Screening agreement (Cohen's kappa)</h3>
+    <div class="bar">Load example: <button class="btn alt sm" id="kEx">Chapter 10 calibration sample</button></div>
+    <div class="grid">
+      <div><label>Both include</label><input type="number" min="0" id="ka"></div>
+      <div><label>Reviewer 1 include, Reviewer 2 exclude</label><input type="number" min="0" id="kb"></div>
+      <div><label>Reviewer 1 exclude, Reviewer 2 include</label><input type="number" min="0" id="kc"></div>
+      <div><label>Both exclude</label><input type="number" min="0" id="kd"></div>
+    </div>
+    <div id="kOut"></div>
+  </div>
+</section>
+
+<!-- ================= APPRAISAL ================= -->
+<section id="appraise">
+  <h2>Appraisal and weighting</h2>
+  <div class="ch">Chapter 11 · companion template T08 (appraisal table and evidence limitations register)</div>
+  <p class="lede">Rate each source on seven quality domains (L low, S some, H high concern) and five relevance domains (D direct, I indirect, N not relevant). The tool applies the book's worst-domain rule for quality, the relevance rule, and suggests a contribution weight for the claim. Override the suggestion when you have a reason, and write the reason down.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="apEx">Four NX-300 sources for claim B-C5</button></div>
+    <div id="apGrid"></div>
+    <div id="apOut"></div>
+    <div class="note" style="margin-top:8px"><b>Quality:</b> High = all domains low concern · Moderate = some concern, none high · Low = one high · Very low = two or more high, or a design that cannot answer the question. <b>Relevance:</b> High = all direct · Medium = one or two indirect · Low = three or more indirect, or R1 indirect for a DEVICE source · Not relevant = any domain N. <b>Weight:</b> Pivotal needs high or moderate quality and high relevance; SOTA-tagged sources are contextual for device claims.</div>
+  </div>
+</section>
+
+<!-- ================= EQUIVALENCE ================= -->
+<section id="equiv">
+  <h2>Equivalence checker</h2>
+  <div class="ch">Chapter 12 · companion template T09 (feature-by-feature matrix and access evidence checklist)</div>
+  <p class="lede">One candidate device, all three characteristic sets, characteristic by characteristic. Access is checked first, because without it nothing else can be shown. Every difference needs evidence that it is not clinically significant.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="eqExA">NX-300 vs NX-200 (holds)</button> <button class="btn alt sm" id="eqExB">Corvesta-H vs Velantis (fails)</button> <button class="btn alt sm" id="eqBlank">Blank with Annex XIV §3 characteristics</button></div>
+    <div class="grid">
+      <div><label>Your device</label><input id="eqDev"></div>
+      <div><label>Candidate equivalent device</label><input id="eqCand"></div>
+      <div><label>Same manufacturer?</label><select id="eqSame"><option value="">—</option><option>Yes</option><option>No</option></select></div>
+      <div><label>Class III or implantable?</label><select id="eqHigh"><option value="">—</option><option>Yes</option><option>No</option></select></div>
+      <div><label>Used to avoid a clinical investigation?</label><select id="eqAvoid"><option value="">—</option><option>Yes</option><option>No</option></select></div>
+      <div><label>Contract for full, ongoing access to the technical documentation?</label><select id="eqContract"><option value="">—</option><option>Yes</option><option>No</option></select></div>
+    </div>
+    <div id="eqGrid"></div>
+    <button class="btn" id="eqCheck">Assess equivalence</button>
+    <div id="eqOut"></div>
+  </div>
+</section>
+
+<!-- ================= RATES ================= -->
+<section id="rates">
+  <h2>Rates with exact confidence intervals</h2>
+  <div class="ch">Chapters 8, 14 and 16 · proportions, zero events, exposure-time rates, ratios</div>
+  <p class="lede">Safety conclusions need a denominator and a confidence interval. These calculators use the same methods as the book: exact (Clopper–Pearson) intervals for proportions, exact Poisson intervals for exposure-time rates, and log-scale intervals for ratios.</p>
+  <div class="card">
+    <h3>1. Proportion (events / patients or devices)</h3>
+    <div class="bar">Examples: <button class="btn alt sm" data-rp="0,27">Vigella 0/27 dermatitis</button> <button class="btn alt sm" data-rp="9,14">Vigella 9/14 debridement</button> <button class="btn alt sm" data-rp="26,2900">Corvesta-H 26/2,900 fractures</button></div>
+    <div class="grid"><div><label>Events</label><input type="number" min="0" id="pX"></div><div><label>Total (n)</label><input type="number" min="1" id="pN"></div></div>
+    <div id="pOut"></div>
+  </div>
+  <div class="card">
+    <h3>2. Exposure-time rate</h3>
+    <div class="bar">Examples: <button class="btn alt sm" data-rr="12,400000">NX 2024: 12 / 400,000 device-days</button> <button class="btn alt sm" data-rr="24,920000">NX 2025: 24 / 920,000 device-days</button></div>
+    <div class="grid">
+      <div><label>Events</label><input type="number" min="0" id="rK"></div>
+      <div><label>Exposure (e.g. device-days)</label><input type="number" min="0" id="rT"></div>
+      <div><label>Express per</label><select id="rPer"><option value="1000">1,000</option><option value="10000">10,000</option><option value="100000">100,000</option><option value="1000000">1,000,000</option></select></div>
+      <div><label>Unit label</label><input id="rUnit" value="device-days"></div>
+      <div><label>CEP acceptance criterion (optional, same units)</label><input type="number" step="any" id="rCrit" placeholder="e.g. 0.05"></div>
+    </div>
+    <div id="rOut"></div>
+  </div>
+  <div class="card">
+    <h3>3. Compare two groups</h3>
+    <div class="bar">Examples: <button class="btn alt sm" id="cmpEx1">Corvesta-H vs Classic, all (risk ratio)</button> <button class="btn alt sm" id="cmpEx2">Women ≥ 75</button> <button class="btn alt sm" id="cmpEx3">NX 2025 vs 2024 (rate ratio)</button></div>
+    <div class="grid">
+      <div><label>Comparison type</label><select id="cType"><option value="rr">Risk ratio (events / n)</option><option value="irr">Rate ratio (events / exposure)</option></select></div>
+      <div><label>Group 1 name</label><input id="c1n" value="Group 1"></div>
+      <div><label>Group 1 events</label><input type="number" min="0" id="c1e"></div>
+      <div><label>Group 1 n or exposure</label><input type="number" min="0" id="c1d"></div>
+      <div><label>Group 2 name</label><input id="c2n" value="Group 2"></div>
+      <div><label>Group 2 events</label><input type="number" min="0" id="c2e"></div>
+      <div><label>Group 2 n or exposure</label><input type="number" min="0" id="c2d"></div>
+    </div>
+    <div id="cOut"></div>
+  </div>
+  <div class="card">
+    <h3>4. Reporting rate from sales data</h3>
+    <div class="bar">Example: <button class="btn alt sm" id="repEx">Vigella hypersensitivity complaints</button></div>
+    <div class="grid">
+      <div><label>Complaints or reports</label><input type="number" min="0" id="repK"></div>
+      <div><label>Units sold</label><input type="number" min="0" id="repU"></div>
+      <div><label>Units used per patient or episode</label><input type="number" min="0" step="any" id="repPer"></div>
+    </div>
+    <div id="repOut"></div>
+  </div>
+</section>
+
+<!-- ================= PPV ================= -->
+<section id="ppv">
+  <h2>PPV / NPV calculator</h2>
+  <div class="ch">Chapter 15 · why sensitivity and specificity are not clinical benefit</div>
+  <p class="lede">The share of flagged cases that are truly positive depends on how common the condition is in the setting where the device is used. A claim stated only as sensitivity and specificity hides this.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="ppvEx">RadNexa (92 % / 88 %)</button></div>
+    <div class="grid">
+      <div><label>Sensitivity (%)</label><input type="number" step="any" id="se"></div>
+      <div><label>Specificity (%)</label><input type="number" step="any" id="sp"></div>
+      <div><label>Prevalences to show (%), separated by commas</label><input id="prevs" value="2, 5, 20"></div>
+    </div>
+    <div id="ppvOut"></div>
+    <div id="ppvSvg" style="margin-top:10px;overflow-x:auto"></div>
+  </div>
+</section>
+
+<!-- ================= SYNTHESIS ================= -->
+<section id="synth">
+  <h2>Pooling check and conclusions ledger</h2>
+  <div class="ch">Chapter 13 · companion template T10 (synthesis tables and conclusions ledger)</div>
+  <p class="lede">Pool only when all four of the book's conditions are met. If they are, the calculator gives fixed-effect and random-effects estimates with I². If they are not, use structured narrative synthesis and record the reason. Either way, each claim ends with one row in the conclusions ledger.</p>
+  <div class="card">
+    <h3>1. Four conditions for pooling</h3>
+    <div class="checklist" id="poolConds"></div>
+    <div id="poolVerdict"></div>
+  </div>
+  <div class="card">
+    <h3>2. Effect estimates</h3>
+    <div class="bar">Load example: <button class="btn alt sm" id="metaEx">Chapter 13 wound studies W1–W4</button> <button class="btn alt sm" id="metaEx2">Practice set: three RRs</button></div>
+    <div class="grid"><div><label>Scale</label><select id="metaScale"><option value="ratio">Ratio (RR, OR, HR) — pooled on log scale</option><option value="diff">Difference (MD, RD)</option></select></div></div>
+    <div id="metaGrid"></div>
+    <button class="btn" id="metaRun">Pool</button>
+    <div id="metaOut"></div>
+  </div>
+  <div class="card">
+    <h3>3. Conclusions ledger</h3>
+    <div class="bar">Load example: <button class="btn alt sm" id="ledEx">Vigella A-C4 row</button></div>
+    <div id="ledGrid"></div>
+  </div>
+</section>
+
+<!-- ================= BENEFIT–RISK ================= -->
+<section id="br">
+  <h2>Benefit–risk worksheet</h2>
+  <div class="ch">Chapter 16 · five elements, always in this order</div>
+  <p class="lede">Benefits and risks each carry a size and a certainty. The output is a judgment with conditions: for whom, with which risk controls, and when it will be revisited.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="brEx">Corvesta-H with an unresolved fracture signal</button></div>
+    <h4>1. Benefits</h4><div id="brBen"></div>
+    <h4>2. Risks</h4><div id="brRisk"></div>
+    <h4>3. State of the art</h4><textarea id="brSota" placeholder="How do these benefits and risks compare with alternative devices and therapies, including conservative or no treatment?"></textarea>
+    <h4>4. Populations and indications</h4><div id="brPop"></div>
+    <h4>5. Determination with conditions</h4>
+    <div class="grid2">
+      <div><label>Judgment and reasons</label><textarea id="brJ"></textarea></div>
+      <div><label>Risk controls the judgment depends on</label><textarea id="brC"></textarea></div>
+      <div><label>Residual uncertainties</label><textarea id="brU"></textarea></div>
+      <div><label>Triggers that would reopen the determination</label><textarea id="brT"></textarea></div>
+    </div>
+    <button class="btn" id="brRun">Check and assemble</button>
+    <div id="brOut"></div>
+  </div>
+</section>
+
+<!-- ================= 61(10) ================= -->
+<section id="art6110">
+  <h2>Article 61(10) worksheet</h2>
+  <div class="ch">Chapter 17 · companion template T12</div>
+  <p class="lede">Work through the gates in order and write a reasoned answer for each. Article 61(10) is a narrow route: one failed gate shifts the burden of justification sharply, and failing gate 3 or 4 usually means clinical data are needed.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="g10ExW">WoundScale sticker (justified)</button> <button class="btn alt sm" id="g10ExN">NX-300 (not justified)</button></div>
+    <div id="g10Form"></div>
+    <button class="btn" id="g10Run">Assess</button>
+    <button class="btn alt" id="g10Md">Download worksheet (Markdown)</button>
+    <div id="g10Out"></div>
+  </div>
+</section>
+
+<!-- ================= SKELETON ================= -->
+<section id="skeleton">
+  <h2>CER skeleton generator</h2>
+  <div class="ch">Chapter 18 · companion template T13 (annotated CER template with CEAR cross-references)</div>
+  <p class="lede">Generates a CER outline in the order the assessor reads it. Each section opens with its MDCG 2020-13 CEAR cross-reference and the prompts from Chapter 18. Sections that do not apply to your device are marked, not deleted, so the reader sees that you considered them.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="skEx">Vigella</button></div>
+    <div class="grid">
+      <div><label>Device name and versions</label><input id="skDev"></div>
+      <div><label>Manufacturer</label><input id="skMan"></div>
+      <div><label>Class and rule</label><input id="skCls"></div>
+      <div><label>CER version and date</label><input id="skVer"></div>
+    </div>
+    <div class="checklist" style="margin-top:8px">
+      <label><input type="checkbox" id="skEq"> Equivalence claimed</label>
+      <label><input type="checkbox" id="skInv"> Device has its own clinical investigation(s)</label>
+      <label><input type="checkbox" id="skLeg"> Legacy device (MDD/AIMDD) transitioning under Art. 120</label>
+      <label><input type="checkbox" id="sk54"> Art. 54 clinical evaluation consultation procedure applies</label>
+      <label><input type="checkbox" id="sk6110"> Conformity based on Art. 61(10) (nonclinical data)</label>
+      <label><input type="checkbox" id="sk612"> Art. 61(2) expert panel consultation used</label>
+      <label><input type="checkbox" id="skSscp"> SSCP required (Class III or implantable)</label>
+    </div>
+    <button class="btn" id="skRun">Generate skeleton</button>
+    <button class="btn alt" id="skDl">Download (Markdown)</button>
+    <div id="skOut" class="out" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ================= CLAIMS MATRIX ================= -->
+<section id="matrix">
+  <h2>Claims-to-evidence matrix</h2>
+  <div class="ch">Chapter 15 · companion template T11</div>
+  <p class="lede">Part 1 tests each claim against its CEP criterion with the weighted evidence. Part 2 records the outcome and the exact final wording, which becomes the master text copied into the CER, IFU and SSCP.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="mxEx">Vigella, five claims</button></div>
+    <div id="mxGrid"></div>
+    <button class="btn" id="mxCheck">Check matrix</button>
+    <div id="mxOut"></div>
+  </div>
+</section>
+
+<!-- ================= ALIGNMENT ================= -->
+<section id="align">
+  <h2>Cross-document alignment matrix</h2>
+  <div class="ch">Chapter 19 · companion template T14</div>
+  <p class="lede">Rows are clinical topics, columns are documents. Mark each cell A (aligned with the master text), M (misaligned), O (omitted where it should appear) or — (not applicable). Every M and O needs a correction, with an owner and a date, before submission.</p>
+  <div class="card">
+    <div class="bar">Load example: <button class="btn alt sm" id="alEx">Corvesta-H before correction (Fig. 19.2)</button> <button class="btn alt sm" id="alAddRow">Add topic</button> <button class="btn alt sm" id="alAddCol">Add document</button></div>
+    <div id="alGrid" class="tbl align"></div>
+    <div id="alOut"></div>
+    <button class="btn" id="alCsv">Download matrix and actions (CSV)</button>
+  </div>
+  <div class="card">
+    <h3>Number check: master text against another document</h3>
+    <p class="note">Paste the master text and a downstream document (IFU, SSCP, brochure). The tool lists every number or percentage in the document that does not appear in the master text. It finds mismatched figures; it does not judge wording.</p>
+    <div class="grid2">
+      <div><label>Master text (CER)</label><textarea id="ncA" style="min-height:120px"></textarea></div>
+      <div><label>Other document</label><textarea id="ncB" style="min-height:120px"></textarea></div>
+    </div>
+    <button class="btn" id="ncRun">Compare numbers</button> <button class="btn alt sm" id="ncEx">Example</button>
+    <div id="ncOut"></div>
+  </div>
+</section>
+
+<!-- ================= NB READINESS ================= -->
+<section id="nb">
+  <h2>Notified Body readiness self-check</h2>
+  <div class="ch">The "Notified Body challenge" boxes from Chapters 1–19, as one checklist</div>
+  <p class="lede">Tick each item only if you could show the evidence to an assessor today. Open items are listed with the chapter that shows how to close them.</p>
+  <div class="card">
+    <div id="nbScore"></div>
+    <div class="checklist" id="nbList"></div>
+    <button class="btn" id="nbDl">Download open items (Markdown)</button>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <h2>About this workbench</h2>
+  <div class="card">
+    <p>This workbench accompanies <i>Mastering the CER: Writing Clinical Evaluation Reports That Pass EU MDR Notified Body Review</i> by Hafez Selim, MD, PhD (Selim Medical Press). Each tool implements a method taught in the book; the chapter is shown under each tool's title.</p>
+    <p><b>Privacy.</b> The workbench is a single web page. All calculations run in your browser. Nothing you type is uploaded, tracked or stored online. "Save my work" downloads a file to your own computer.</p>
+    <p><b>Methods.</b> Proportions: exact Clopper–Pearson 95 % intervals. Zero events: rule of three and exact upper bounds. Exposure-time rates: exact Poisson 95 % intervals. Risk ratio: log-scale (Katz) interval. Rate ratio: log-scale Wald interval. Pooling: inverse-variance fixed effect and DerSimonian–Laird random effects, with Cochran's Q and I². Kappa: Cohen's kappa with an approximate 95 % interval.</p>
+    <p><b>Regulatory references</b> are to Regulation (EU) 2017/745 and MDCG guidance current at 12 November 2026. Check for later amendments and guidance before relying on any statement. "Book method" items are the author's proposals, not legal requirements.</p>
+    <p><b>Not regulatory advice.</b> The workbench is for education and for structuring your own work. Decisions about pathways, equivalence, sufficiency and benefit–risk remain the manufacturer's, and are assessed by the notified body.</p>
+    <p><b>Case devices.</b> Vigella, Infusa NX-300, Corvesta-H, RadNexa and WoundScale, their manufacturers, and all data marked [SYN] are fictional. The Vigella PubMed search counts are the real results reported in Chapter 9.</p>
+    <p class="note">© 2026 Hafez Selim · Selim Medical Press · Version 1.0, 12 November 2026.</p>
+  </div>
+</section>
+
+</main>
+</div>
+<footer>Mastering the CER Workbench · educational use only · not regulatory advice · nothing you enter leaves your browser · © 2026 Hafez Selim, Selim Medical Press</footer>
+
+<script>
+"use strict";
+/* ---------- utilities ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const x=parseFloat(String(v).replace(/,/g,""));return isFinite(x)?x:NaN};
+const fmt=(x,d=2)=>isFinite(x)?x.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const pct=(x,d=1)=>isFinite(x)?fmt(x*100,d)+" %":"—";
+const int=x=>isFinite(x)?Math.round(x).toLocaleString("en-GB"):"—";
+function download(name,text,type="text/plain"){const b=new Blob([text],{type:type+";charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csvCell=v=>{v=String(v??"");return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=(head,rows)=>[head.map(csvCell).join(","),...rows.map(r=>r.map(csvCell).join(","))].join("\n");
+const mdTable=(head,rows)=>"| "+head.join(" | ")+" |\n|"+head.map(()=>"---").join("|")+"|\n"+rows.map(r=>"| "+r.map(c=>String(c??"").replace(/\|/g,"/").replace(/\n/g," ")).join(" | ")+" |").join("\n");
+const box=(cls,html)=>`<div class="${cls}">${html}</div>`;
+
+/* ---------- statistics ---------- */
+function lgamma(x){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgamma(1-x);x-=1;let a=c[0];const t=x+7.5;for(let i=1;i<9;i++)a+=c[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function betacf(a,b,x){const MAXIT=500,EPS=1e-14,FPMIN=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FPMIN)d=FPMIN;d=1/d;let h=d;
+  for(let m=1;m<=MAXIT;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<EPS)break}return h}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+function betaInv(p,a,b){let lo=0,hi=1;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(ibeta(m,a,b)<p)lo=m;else hi=m}return (lo+hi)/2}
+function gammaP(a,x){if(x<=0)return 0;if(x<a+1){let ap=a,sum=1/a,del=sum;for(let n=0;n<1000;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-15)break}return sum*Math.exp(-x+a*Math.log(x)-lgamma(a))}
+  let b=x+1-a,c=1/1e-300,d=1/b,h=d;for(let i=1;i<1000;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break}return 1-Math.exp(-x+a*Math.log(x)-lgamma(a))*h}
+function gammaInv(p,a){let lo=0,hi=a+30*Math.sqrt(a)+60;for(let i=0;i<300;i++){const m=(lo+hi)/2;if(gammaP(a,m)<p)lo=m;else hi=m}return (lo+hi)/2}
+const Z=1.959963984540054;
+function cpCI(x,n){return[x===0?0:betaInv(0.025,x,n-x+1),x===n?1:betaInv(0.975,x+1,n-x)]}
+function poisCI(k){return[k===0?0:gammaInv(0.025,k),gammaInv(0.975,k+1)]}
+function katz(a,n1,c,n2){const rr=(a/n1)/(c/n2);const se=Math.sqrt(1/a-1/n1+1/c-1/n2);return[rr,rr*Math.exp(-Z*se),rr*Math.exp(Z*se)]}
+function rateRatio(a,t1,c,t2){const r=(a/t1)/(c/t2);const se=Math.sqrt(1/a+1/c);return[r,r*Math.exp(-Z*se),r*Math.exp(Z*se)]}
+
+/* ---------- navigation ---------- */
+function show(id){$$("main section").forEach(s=>s.classList.toggle("on",s.id===id));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);window.scrollTo(0,0)}
+$$("#nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.s)));
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(document.getElementById(h))show(h)});
+
+/* ---------- generic editable grid ---------- */
+const GRIDS={};
+function Grid(id,cols,opts={}){const g={id,cols,rows:[],opts};GRIDS[id]=g;const host=document.getElementById(id);
+  g.blank=()=>Object.fromEntries(cols.filter(c=>c.type!=="calc").map(c=>[c.k,c.def??""]));
+  g.render=()=>{let h='<div class="tbl"><table><tr>'+cols.map(c=>`<th>${esc(c.label)}</th>`).join("")+'<th></th></tr>';
+    g.rows.forEach((r,i)=>{h+="<tr>"+cols.map(c=>{if(c.type==="calc"){const v=c.fn(r,g);return `<td class="calc ${v.cls||""}">${esc(v.t)}</td>`}
+      const val=r[c.k]??"";const st=c.w?` style="min-width:${c.w}px"`:"";
+      if(c.type==="sel")return `<td><select data-r="${i}" data-k="${c.k}"${st}>${["",...c.opts].map(o=>`<option${o===val?" selected":""}>${esc(o)}</option>`).join("")}</select></td>`;
+      if(c.type==="area")return `<td><textarea data-r="${i}" data-k="${c.k}"${st}>${esc(val)}</textarea></td>`;
+      return `<td><input data-r="${i}" data-k="${c.k}" value="${esc(val)}"${c.type==="num"?' inputmode="decimal"':""}${st}></td>`}).join("")+`<td><button class="btn x" data-del="${i}" title="Delete row" aria-label="Delete row">✕</button></td></tr>`});
+    h+="</table></div>";h+=`<button class="btn alt sm" data-add style="margin-top:6px">+ Add row</button> <button class="btn alt sm" data-csv style="margin-top:6px">Download CSV</button> <button class="btn alt sm" data-md style="margin-top:6px">Copy as Markdown table</button>`;
+    host.innerHTML=h;
+    host.querySelectorAll("[data-k]").forEach(e=>e.addEventListener("input",ev=>{g.rows[+e.dataset.r][e.dataset.k]=e.value;if(cols.some(c=>c.type==="calc"))g.refreshCalc();opts.onChange&&opts.onChange(g)}));
+    host.querySelectorAll("[data-del]").forEach(e=>e.addEventListener("click",()=>{g.rows.splice(+e.dataset.del,1);g.render();opts.onChange&&opts.onChange(g)}));
+    host.querySelector("[data-add]").addEventListener("click",()=>{g.rows.push(g.blank());g.render()});
+    host.querySelector("[data-csv]").addEventListener("click",()=>download((opts.file||id)+".csv",g.csv(),"text/csv"));
+    host.querySelector("[data-md]").addEventListener("click",()=>{const t=g.md();navigator.clipboard?navigator.clipboard.writeText(t).then(()=>flash(host,"Copied."),()=>download((opts.file||id)+".md",t)):download((opts.file||id)+".md",t)});
+  };
+  g.refreshCalc=()=>{const trs=host.querySelectorAll("tr");g.rows.forEach((r,i)=>{const tds=trs[i+1].children;cols.forEach((c,j)=>{if(c.type==="calc"){const v=c.fn(r,g);tds[j].textContent=v.t;tds[j].className="calc "+(v.cls||"")}})})};
+  g.matrix=()=>g.rows.map(r=>cols.map(c=>c.type==="calc"?c.fn(r,g).t:(r[c.k]??"")));
+  g.csv=()=>toCSV(cols.map(c=>c.label),g.matrix());
+  g.md=()=>mdTable(cols.map(c=>c.label),g.matrix());
+  g.set=rows=>{g.rows=rows.map(r=>Object.assign(g.blank(),r));g.render();opts.onChange&&opts.onChange(g)};
+  g.rows=Array.from({length:opts.start??3},()=>g.blank());g.render();return g}
+function flash(host,msg){const s=document.createElement("span");s.className="note";s.style.marginLeft="8px";s.textContent=msg;host.appendChild(s);setTimeout(()=>s.remove(),1800)}
+
+/* ---------- home tiles & chapter map ---------- */
+const TOOLS={claims:["Claims register","Wording check for every claim (T01)"],pathway:["Article 61 pathway checker","Investigation presumption, exemptions, CECP, 61(10)"],cep:["CEP builder","Annex XIV Part A §1(a) elements, with meter (T02)"],suff:["Sufficiency & gap map","G/A/R map with rationale and gap register (T04)"],
+ search:["Search log","Blocks, syntax check, line-by-line log (T05)"],prisma:["PRISMA flow & kappa","Counts that add up, diagram, agreement (T06–T07)"],appraise:["Appraisal & weighting","Worst-domain rule and contribution weight (T08)"],equiv:["Equivalence checker","Access first, then every difference (T09)"],
+ rates:["Rates & exact CIs","Proportions, zero events, device-days, ratios"],ppv:["PPV / NPV","Prevalence changes what a flag means"],synth:["Pooling check & ledger","Four conditions, meta-analysis, conclusions ledger (T10)"],br:["Benefit–risk worksheet","Five elements with conditions and triggers"],art6110:["Article 61(10) worksheet","Gates 0–4 for nonclinical evidence (T12)"],
+ skeleton:["CER skeleton","Outline with CEAR cross-references (T13)"],matrix:["Claims-to-evidence matrix","Criterion, evidence, outcome, master wording (T11)"],align:["Alignment matrix","A / M / O across CER, IFU, SSCP and more (T14)"],nb:["Notified Body readiness","Checklist from the challenge boxes"]};
+$("#homeTiles").innerHTML=Object.entries(TOOLS).map(([k,[t,d]])=>`<div class="card" role="button" tabindex="0" data-go="${k}"><h3>${t}</h3><p>${d}</p></div>`).join("");
+$$("[data-go]").forEach(e=>{e.addEventListener("click",()=>show(e.dataset.go));e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show(e.dataset.go)}})});
+const CHAPTERS=[[1,"Why the CER matters under EU MDR",["pathway","nb"]],[2,"Device identity, intended purpose and clinical claims",["claims"]],[3,"Clinical evaluation within the technical documentation",["templates"]],[4,"The clinical-evidence strategy and lifecycle plan",["pathway"]],[5,"Competence, independence and CER project governance",["nb"]],
+ [6,"Writing the clinical evaluation plan (CEP)",["cep"]],[7,"Defining the state of the art (SOTA)",["templates"]],[8,"Evidence gap assessment and sufficiency criteria",["suff","rates"]],[9,"Systematic literature search design",["search"]],[10,"Screening, extraction and evidence traceability",["prisma"]],[11,"Critical appraisal and evidence weighting",["appraise"]],[12,"Equivalence assessment: eligibility, access and limits",["equiv"]],
+ [13,"From data tables to clinical evidence synthesis",["synth"]],[14,"Evaluating clinical safety and adverse effects",["rates"]],[15,"Evaluating performance and intended clinical benefits",["matrix","ppv"]],[16,"Integrated benefit–risk determination",["br","rates"]],[17,"Nonclinical evidence and Article 61(10)",["art6110","pathway"]],[18,"Writing the CER: structure, tone and evidence trail",["skeleton"]],[19,"Clinical conclusions and cross-document alignment",["align","nb"]]];
+const NAMES=Object.assign({templates:"Templates (T01b, T03)"},Object.fromEntries(Object.entries(TOOLS).map(([k,v])=>[k,v[0]])));
+$("#chmap").innerHTML="<tr><th>Ch</th><th>Chapter</th><th>Try it in</th></tr>"+CHAPTERS.map(([n,t,ks])=>`<tr><td>${n}</td><td>${t}</td><td>${ks.map(k=>`<a data-go2="${k}">${NAMES[k]}</a>`).join(" · ")}</td></tr>`).join("");
+$$("[data-go2]").forEach(a=>{a.href="#"+a.dataset.go2});
+
+/* ---------- 1. CLAIMS REGISTER ---------- */
+const claimTypes=["Technical performance","Clinical performance","Clinical benefit","Safety","Performance/equity"];
+const claimStatus=["Draft","Supported","Supported with qualification","Not supported — not made","Deferred","Restricted"];
+const claimsG=Grid("claimsGrid",[{k:"id",label:"ID",w:60},{k:"claim",label:"Claim wording",type:"area",w:260},{k:"type",label:"Type",type:"sel",opts:claimTypes},{k:"where",label:"Where it appears",w:120},{k:"exp",label:"Evidence expectation",type:"area",w:220},{k:"status",label:"Status",type:"sel",opts:claimStatus}],{file:"T01_claims_register"});
+const CLAIMS={A:[["A-C1","Maintains a moist wound environment","Clinical performance","IFU, label","Bench (MVTR, fluid donation/absorption) + hydrogel-class literature","Draft"],["A-C2","Supports autolytic debridement of dry necrotic tissue in partial-thickness wounds","Clinical performance","IFU","Hydrogel-class literature + limited manufacturer case series","Draft"],["A-C3","Atraumatic, low-pain dressing removal","Clinical benefit","IFU, promo","Published comparative data (dressing-change pain) + usability","Draft"],["A-C4","Reduces time to re-epithelialisation versus dry gauze in superficial burns","Clinical benefit","Promo (contested)","Device-specific comparative clinical data","Draft"],["A-C5","Well tolerated; low incidence of hypersensitivity","Safety","IFU","Biocompatibility + literature + complaints/PMS","Draft"]],
+ B:[["B-C1","Delivers programmed flow rates with ±5 % volumetric accuracy","Technical performance","IFU, label","Bench per relevant standards","Draft"],["B-C2","Enables safe controlled IV administration across neonatal to adult populations","Clinical benefit","IFU","Predecessor + NX-300 clinical data, vigilance, usability","Draft"],["B-C3","DERS with configurable limits reduces programming errors","Clinical benefit","IFU, promo (contested)","Usability/HF data + field data","Draft"],["B-C4","Alarm system detects air-in-line and occlusion events","Clinical performance","IFU","Bench verification + complaint trending","Draft"],["B-C5","Low rate of device-related serious adverse events in clinical use","Safety","CER conclusion","PMS/vigilance with exposure denominators","Draft"]],
+ C:[["C-C1","Stable primary fixation and osseointegration","Clinical performance","IFU","Bench + predecessor clinical/radiographic data + registry survivorship","Draft"],["C-C2","Survivorship ≥ 95 % at 10 years (revision for any reason)","Clinical benefit","Promo, SSCP","Registry/long-term data — predecessor-based","Draft"],["C-C3","Pain relief and functional improvement comparable to established cementless stems","Clinical benefit","CER, SSCP","PROMs from predecessor studies + SOTA benchmarks","Draft"],["C-C4","Low periprosthetic fracture and aseptic loosening rates","Safety","IFU, CER","Registry + vigilance with time-to-event analysis","Draft"],["C-C5","Suitable for younger, high-demand patients","Clinical benefit","Promo (requested by sales)","Subgroup evidence","Draft"]],
+ D:[["D-C1","Detects suspected pneumothorax on adult frontal CXR with sensitivity ≥ 92 % and specificity ≥ 88 %","Technical performance","IFU","Standalone pre-specified test-set performance, site-independent","Draft"],["D-C2","Reduces time-to-review for pneumothorax-positive studies","Clinical performance","IFU, promo","Workflow simulation + prospective PMCF","Draft"],["D-C3","Performance consistent across sex, age bands, and portable vs fixed acquisition","Performance/equity","CER, summary","Pre-specified subgroup analyses","Draft"],["D-C4","Improves patient outcomes in pneumothorax","Clinical benefit","Promo (requested)","Outcome data","Draft"],["D-C5","Safe failure modes: no study is hidden or auto-reported","Safety","IFU","Architecture verification + human-oversight design + PMS","Draft"]]};
+$$("[data-ex]").forEach(b=>b.addEventListener("click",()=>{claimsG.set(CLAIMS[b.dataset.ex].map(a=>({id:a[0],claim:a[1],type:a[2],where:a[3],exp:a[4],status:a[5]})));$("#claimsOut").innerHTML=""}));
+const LINT=[[/\b(safe|safety)\b(?! (?:and|controlled|failure|function))/i,"absolute safety wording","“Safe” states a conclusion. Say what was observed, with its denominator and uncertainty (Ch 14, 19)."],[/\b(proven|clinically proven|guarantee[sd]?)\b/i,"certainty claim","“Proven” and “guaranteed” overstate any evidence base; Art. 7(b) prohibits creating false expectations of guaranteed success."],
+ [/\b(best|superior|unique|revolutionary|breakthrough)\b/i,"superlative","Superlatives imply a comparison with all alternatives; they need comparative evidence and are a frequent Art. 7 finding."],[/\b(no|zero) (side[- ]effects|risk|complications)\b|\brisk[- ]free\b/i,"absence-of-risk wording","Absence of observed events is not absence of risk (rule of three, Ch 8)."],
+ [/\b(faster|better|reduc(es|ed|ing)|improv(es|ed|ing)|more|less|fewer|shorter)\b/i,"comparative or outcome wording","Comparative or outcome wording needs a named comparator and comparative clinical data at the right rung (Ch 15)."],[/\b(always|never|all patients|100 ?%)\b/i,"absolute quantifier","Absolute quantifiers cannot be supported by finite data."],
+ [/\b(cures?|eliminates?|prevents?|heals?)\b/i,"cure/prevention wording","Cure or prevention claims are clinical benefit claims at the highest rung and need direct outcome evidence."],[/\b(suitable for|ideal for|designed for)\b.*\b(young|active|high[- ]demand|children|athletes)\b/i,"population extension","A population claim needs evidence specific to that population (Ch 8 §8.4, Ch 13 subgroups)."]];
+$("#claimsCheck").addEventListener("click",()=>{const out=[];claimsG.rows.forEach(r=>{if(!r.claim)return;const hits=LINT.filter(([re])=>re.test(r.claim));
+  const typeNote=(r.type==="Technical performance"&&/patient|outcome|benefit|reduce|improv/i.test(r.claim))?["type mismatch","Wording describes a patient outcome but the claim is typed as technical performance."]:null;
+  if(typeNote)hits.push([null,...typeNote]);if(!r.exp)hits.push([null,"no evidence expectation","State what evidence the claim will need before the search starts (Ch 2)."]);
+  if(hits.length)out.push(`<b>${esc(r.id||"(no ID)")}</b> — ${esc(r.claim)}<ul>${hits.map(h=>`<li><b>${h[1]}:</b> ${h[2]}</li>`).join("")}</ul>`)});
+  $("#claimsOut").innerHTML=out.length?box("caution","<b>Review these wordings.</b> A flag is a prompt to check the evidence, not a verdict.<br>"+out.join("")):box("ok","No wording flags. The check looks for common risk words only; it does not replace review against the evidence.")});
+
+/* ---------- 2. PATHWAY ---------- */
+const PQ=[["cls","Risk class","sel",["I","IIa","IIb","III"]],["impl","Implantable?","yn"],["armp","Active device intended to administer and/or remove a medicinal product (Rule 12)?","yn"],["legacy","Lawfully placed on the market under the Directives (legacy device)?","yn3"],
+ ["ownMod","Designed by modifying a device already marketed by the same manufacturer?","yn3"],["equivEnd","Equivalence to that device demonstrated (Annex XIV §3) and endorsed by the notified body?","yn3"],["markSuff","Clinical evaluation of the marketed device sufficient for the modified device?","yn3"],
+ ["otherEq","Relying on equivalence to another manufacturer's device?","yn3"],["contract","Contract explicitly allowing full access to its technical documentation on an ongoing basis (and original evaluation MDR-compliant)?","yn3"],["legSuff","Legacy device whose clinical evaluation is based on sufficient clinical data and complies with any relevant common specification?","yn3"],
+ ["list","Device is a suture, staple, dental filling, dental brace, tooth crown, screw, wedge, plate, wire, pin, clip or connector (with sufficient clinical data and CS compliance)?","yn3"],["renew","Renewal of an existing MDR certificate?","yn3"],["samePur","Modification of own marketed device for the same intended purpose, with no adverse effect on benefit–risk shown to the notified body?","yn3"],
+ ["cs","Common specification for the clinical evaluation exists and the notified body confirms compliance?","yn3"],["techOnly","All claims limited to technical performance, with minimal body contact and no physiological effect?","yn3"]];
+$("#pathForm").innerHTML=PQ.map(([k,l,t,o])=>`<div><label for="pq_${k}">${l}</label><select id="pq_${k}">${(t==="sel"?["",...o]:t==="yn"?["","Yes","No"]:["","Yes","No","Not yet shown"]).map(x=>`<option>${x}</option>`).join("")}</select></div>`).join("");
+const pv=k=>$("#pq_"+k).value;
+function pathway(){const cls=pv("cls"),impl=pv("impl")==="Yes",armp=pv("armp")==="Yes";const out=[];if(!cls){$("#pathOut").innerHTML=box("note","Choose a risk class to start.");return}
+  const route=(name,items)=>{const vals=items.map(([k,lab])=>[pv(k),lab]);const st=vals.every(v=>v[0]==="Yes")?"open":vals.some(v=>v[0]==="No")?"closed":"possible";
+    return `<li><b>${name}</b> — <span class="pill ${st==="open"?"G":st==="closed"?"R":"A"}">${st==="open"?"available":st==="closed"?"not available":"possible, still to be shown"}</span>${st!=="open"?"<br><span class='note'>"+vals.filter(v=>v[0]!=="Yes").map(v=>(v[0]==="No"?"✗ ":"? ")+v[1]).join("; ")+"</span>":""}</li>`};
+  const presumption=cls==="III"||impl;
+  if(presumption){out.push(`<div class="must"><b>Article 61(4) presumption applies</b> (${cls==="III"?"Class III":""}${cls==="III"&&impl?", ":""}${impl?"implantable":""}). Clinical investigations shall be performed unless one of the exemption routes below is met.</div>`);
+    const r=[route("Art. 61(4): modification of own marketed device",[["ownMod","own-device modification"],["equivEnd","equivalence demonstrated and endorsed by the NB"],["markSuff","marketed device's clinical evaluation sufficient"]]),
+      route("Art. 61(5): equivalence to another manufacturer's device",[["otherEq","equivalence to another manufacturer's device"],["contract","contract for full, ongoing access"]]),
+      route("Art. 61(6)(a): legacy device with sufficient clinical data",[["legacy","legacy device"],["legSuff","sufficient clinical data, CS compliance"]]),
+      route("Art. 61(6)(b): listed device types",[["list","listed device type with sufficient data"]])];
+    out.push("<ul>"+r.join("")+"</ul>");const anyOpen=r.some(x=>x.includes('class="pill G"'));const anyPoss=r.some(x=>x.includes('class="pill A"'));
+    out.push(anyOpen?box("ok","At least one exemption route is open on your answers. Document it and agree it with the notified body (MDCG 2023-7 explains the four routes)."):anyPoss?box("caution","No route is established yet. Until one is shown, plan on the basis that a premarket clinical investigation is required."):box("warn","No exemption route is available on your answers: premarket clinical investigation(s) are required under Art. 61(4)."));
+    if(pv("otherEq")==="Yes"&&pv("contract")!=="Yes")out.push(box("caution","Without a contract for full, ongoing access, data from another manufacturer's device cannot be used to avoid a clinical investigation (Art. 61(5)). It can still inform the state of the art."))}
+  else out.push(`<div class="must"><b>No Article 61(4) presumption</b> for a Class ${cls} non-implantable device. Whether new clinical data are needed is decided claim by claim by the sufficiency and gap analysis (Chapter 8).</div>`);
+  const cecp=(cls==="III"&&impl)||(cls==="IIb"&&armp);
+  if(cecp){const ex=[["renew","(a) renewal of an MDR certificate"],["samePur","(b) modification of own device, same intended purpose, no adverse effect on benefit–risk"],["cs","(c) common specification addressed and compliance confirmed by the NB"]];const yes=ex.filter(([k])=>pv(k)==="Yes");
+    out.push(`<div class="must"><b>Article 54 clinical evaluation consultation procedure (CECP) applies</b> (${cls==="III"?"Class III implantable":"Class IIb active device administering/removing a medicinal product"}).</div>`+(yes.length?box("ok","Exemption claimed: "+yes.map(x=>x[1]).join("; ")+". The notified body must agree that it applies."):box("caution","No Art. 54(2) exemption established: the notified body's CEAR goes to an expert panel. Exemptions: "+ex.map(x=>x[1]).join("; ")+".")))}
+  else out.push(box("note","Article 54 CECP: not applicable on these answers (it applies to Class III implantable devices and Class IIb active devices administering or removing a medicinal product)."));
+  if(cls==="III"||(cls==="IIb"&&armp))out.push(box("note","Article 61(2): the manufacturer <b>may</b> consult an expert panel on its clinical development strategy before the clinical evaluation or investigation. Optional."));
+  const t=pv("techOnly");out.push(presumption?box("caution","Article 61(10): for Class III or implantable devices, answer gate 0 first — the Art. 61(4) analysis above. Reliance on nonclinical data alone is exceptional for these devices."):t==="Yes"?box("ok","Article 61(10) may be worth exploring: work through gates 1–4 in the <a href='#art6110'>Article 61(10) worksheet</a>. A CER is still required."):box("note","Article 61(10): unlikely on your answers. Claims beyond technical performance, body contact or physiological effect point to the clinical-data route (Chapter 17)."));
+  $("#pathOut").innerHTML=out.join("")+'<p class="note">Teaching aid only. The notified body assesses the pathway. Article texts: Regulation (EU) 2017/745 Art. 54 and 61; guidance MDCG 2023-7.</p>'}
+$$("#pathForm select").forEach(s=>s.addEventListener("change",pathway));
+const PEX={A:{cls:"IIa",impl:"No",armp:"No",legacy:"No",techOnly:"No"},B:{cls:"IIb",impl:"No",armp:"Yes",legacy:"No",ownMod:"Yes",renew:"No",samePur:"Not yet shown",cs:"No",techOnly:"No"},
+ C:{cls:"III",impl:"Yes",armp:"No",legacy:"Yes",ownMod:"Yes",equivEnd:"Not yet shown",markSuff:"Not yet shown",otherEq:"Yes",contract:"No",legSuff:"Not yet shown",list:"No",renew:"No",samePur:"Not yet shown",cs:"No",techOnly:"No"},D:{cls:"IIb",impl:"No",armp:"No",legacy:"No",techOnly:"No"},W:{cls:"I",impl:"No",armp:"No",legacy:"No",techOnly:"Yes"}};
+$$("[data-pex]").forEach(b=>b.addEventListener("click",()=>{PQ.forEach(([k])=>$("#pq_"+k).value="");Object.entries(PEX[b.dataset.pex]).forEach(([k,v])=>$("#pq_"+k).value=v);pathway()}));
+pathway();
+
+/* ---------- 3. CEP ---------- */
+const CEPF=[["gspr","GSPRs requiring support from relevant clinical data",1],["purpose","Intended purpose",1],["groups","Intended target groups, with clear indications and contraindications",1],["benefits","Intended clinical benefits, with relevant and specified clinical outcome parameters",1],
+ ["safety","Methods to examine qualitative and quantitative aspects of clinical safety, with reference to residual risks and side-effects",1],["br","Parameters to determine, based on the state of the art, the acceptability of the benefit–risk ratio",1],["comp","How benefit–risk issues for specific components (medicinal substances, animal or human tissues) are addressed",1],
+ ["cdp","Clinical development plan: progression to confirmatory investigations and PMCF, with milestones and acceptance criteria",1],["scope","Scope, device, variants and regulatory status",0],["level","Level of clinical evidence and justification (Art. 61(1))",0],["sources","Data sources and search strategy",0],["appraisal","Appraisal method",0],["analysis","Analysis method",0],["team","Evaluators, declarations of interest and approval",0],["triggers","Update triggers",0]];
+$("#cepForm").innerHTML='<div class="grid2">'+CEPF.map(([k,l,m])=>`<div><label for="cep_${k}">${m?'<span class="tag">Annex XIV</span>':'<span class="tag" style="background:#F1F3F6;color:#46515E">Practice</span>'}${l}</label><textarea id="cep_${k}"></textarea></div>`).join("")+"</div>";
+function cepMeter(){const req=CEPF.filter(f=>f[2]);const done=req.filter(([k])=>$("#cep_"+k).value.trim().length>10);const miss=req.filter(f=>!done.includes(f));
+  $("#cepMeter").innerHTML=`<div class="kpi"><div><b>${done.length} / ${req.length}</b><span>Annex XIV §1(a) elements filled</span></div></div>`+(miss.length?box("caution","Still empty: "+miss.map(m=>m[1].split(",")[0]).join(" · ")):box("ok","All eight legal elements have content. Now check each against the CEP review checklist."))}
+CEPF.forEach(([k])=>$("#cep_"+k).addEventListener("input",cepMeter));
+const CEPEX={scope:"CEP-VIG-001 v1.0, approved 3 March 2026. Vigella Hydrogel Wound Dressing (sheet 5×5 cm and 10×10 cm; amorphous gel 15 g); all variants. New device; first CE marking under MDR. Class IIa, Annex VIII Rule 4.",
+ gspr:"GSPR 1 (performance, safety, acceptable benefit–risk); GSPR 8 (side-effects acceptable against benefits); GSPR 10.1 (materials and compatibility with injured skin) — biocompatibility primary, clinical data confirmatory.",
+ purpose:"Management of the wound micro-environment of partial-thickness wounds (superficial pressure injuries Category 1–2, skin tears, first-degree and superficial second-degree burns, post-operative wounds healing by primary intention, dry-to-lightly-exuding granulating wounds) by maintaining a moist wound environment.",
+ groups:"Adults and children over 2 years; healthcare professionals and trained lay caregivers. Contraindications: full-thickness and heavily exuding wounds, infected wounds without concurrent treatment, known sensitivity to components. Plan note: paediatric population and lay caregivers are within the intended purpose; evidence covering them is assessed specifically (decision rules, Section 8).",
+ benefits:"A-C1 moist environment — wound-bed moisture status at each change (clinician-assessed), first 14 days. A-C2 autolytic debridement — % wounds with reduced necrotic area at 14 days. A-C3 less pain at removal — patient-reported NRS 0–10 vs gauze. A-C4 faster re-epithelialisation vs gauze in superficial burns — time to complete re-epithelialisation. A-C5 well tolerated — contact dermatitis per patient.",
+ safety:"Safety outcomes from RMF-VIG-001: maceration, wound infection, allergic/irritant contact dermatitis, pain at change, trauma to new tissue, delayed healing, lay-caregiver use errors. Rates with exact 95 % CIs; zero events reported with upper bounds; complaint data with stated denominators (reporting rates).",
+ br:"Per claim: acceptance criterion, minimum evidence, and the decision if met / not met / inconclusive (all thresholds fictional project assumptions). E.g. A-C3: class literature shows lower pain vs gauze in ≥ 2 adequate comparative studies AND Vigella median pain ≤ 3/10. A-C5: device dermatitis rate (95 % upper bound) within confirmed SOTA range. Overall: acceptable if supported benefits are realised, no safety outcome exceeds its criterion, and residual risks are consistent with current alternatives.",
+ comp:"Not applicable: no medicinal substance, no animal- or human-derived material. Stated explicitly.",
+ cdp:"No premarket clinical investigation (justified in level-of-evidence section). Milestones: SOTA review and CEP amendment for confirmed benchmarks — April 2026; device data appraisal — May 2026; CER v1.0 — June 2026. PMCF from launch, with specific objectives for children > 2 years, lay caregivers, A-C4 comparative evidence and hypersensitivity.",
+ level:"Non-invasive, non-implantable Class IIa dressing of an established device type, short contact, no pharmacological action; risks local and generally reversible. Level of evidence proportionate: appraised literature + device case series + PMCF.",
+ sources:"PubMed/MEDLINE, Embase, Cochrane Library, trial registries, manufacturer data. Separate SOTA and device searches; full strings and logs in annex (Chapter 9).",
+ appraisal:"Quality and relevance per Chapter 11 rubric; two independent reviewers; conflicts resolved by the clinical evaluation lead; co-author of the case series excluded from its appraisal.",
+ analysis:"Claim-by-claim narrative synthesis with tabulated results; pooling only where outcomes, populations and time points are homogeneous (Chapter 13). Uncertainty expressed with CIs and certainty statements.",
+ team:"Clinical evaluation lead: consultant dermatologist (wound care), external. Medical writer, information specialist and biostatistician contracted. Medical director consulted; excluded from appraisal of the case series (co-author). Declarations of interest on file.",
+ triggers:"New serious incident or signal; new SOTA evidence changing benchmarks; design or IFU change; PMCF results; at least annually until PMCF objectives are met."};
+$("#cepEx").addEventListener("click",()=>{Object.entries(CEPEX).forEach(([k,v])=>$("#cep_"+k).value=v);cepMeter()});
+$("#cepClear").addEventListener("click",()=>{CEPF.forEach(([k])=>$("#cep_"+k).value="");cepMeter()});
+$("#cepMd").addEventListener("click",()=>{download("T02_CEP.md","# Clinical Evaluation Plan\n\n"+CEPF.map(([k,l],i)=>`## ${i+1}. ${l}\n\n${$("#cep_"+k).value||"_To be completed._"}\n`).join("\n"))});
+const CEPCHK=["CEP is dated and approved before the literature search and before device data are appraised","Every Annex XIV Part A §1(a) element is present","Each clinical benefit has an outcome parameter, population, comparator and time point","Each claim has an acceptance criterion and a pre-specified decision for met / not met / inconclusive","Benefit–risk parameters are anchored to the state of the art (benchmarks confirmed by controlled amendment)","Populations and user groups within the intended purpose are each addressed (or the purpose is narrowed)","Safety outcomes are traced to the risk management file","Level of clinical evidence is stated and justified (Art. 61(1))","Search, appraisal and analysis methods are specified well enough to be reproduced","Clinical development plan includes milestones and PMCF","Evaluators' competence and declarations of interest are recorded","Update triggers are defined"];
+$("#cepChk").addEventListener("click",()=>download("T02_CEP_review_checklist.md","# CEP review checklist (Chapter 6)\n\n"+CEPCHK.map(c=>"- [ ] "+c).join("\n")+"\n"));
+cepMeter();
+
+/* ---------- 4. SUFFICIENCY ---------- */
+const GAR=["G","A","R"];
+function suffJudge(r){const v=["rel","qual","qty","dur","cons"].map(k=>r[k]);if(v.some(x=>!x))return{t:"rate all five",cls:""};if(v.includes("R"))return{t:"Insufficient",cls:"cR"};if(v.includes("A"))return{t:"Sufficient with stated limitations",cls:"cA"};return{t:"Sufficient",cls:"cG"}}
+const suffG=Grid("suffGrid",[{k:"claim",label:"Claim",w:150},{k:"rel",label:"Relevance",type:"sel",opts:GAR},{k:"qual",label:"Quality",type:"sel",opts:GAR},{k:"qty",label:"Quantity / precision",type:"sel",opts:GAR},{k:"dur",label:"Duration",type:"sel",opts:GAR},{k:"cons",label:"Consistency / currency",type:"sel",opts:GAR},
+ {k:"auto",label:"Suggested judgment",type:"calc",fn:suffJudge},{k:"why",label:"Rationale (required for every rating)",type:"area",w:260},{k:"gap",label:"Gap ID",w:70}],{file:"T04_sufficiency_map",onChange:colourSuff});
+function colourSuff(){$$("#suffGrid select").forEach(s=>{s.classList.remove("G","A","R");if(s.value)s.classList.add(s.value)})}
+$("#suffGrid").addEventListener("change",colourSuff);
+const gapG=Grid("gapGrid",[{k:"id",label:"Gap ID",w:70},{k:"claim",label:"Claim",w:60},{k:"desc",label:"Uncertainty",type:"area",w:220},{k:"dims",label:"Dimension(s)",w:110},{k:"remedy",label:"Remedy",type:"sel",opts:["Narrow the claim","Generate premarket data","PMCF","Justify applicability","Rely on non-clinical evidence (Art. 61(10))","Narrow the claim + PMCF"]},{k:"why",label:"Why this remedy",type:"area",w:180},{k:"owner",label:"Owner",w:90},{k:"due",label:"Deadline",w:90}],{file:"T04_gap_register",start:2});
+$("#suffEx").addEventListener("click",()=>{suffG.set([{claim:"B-C1 ±5 % volumetric accuracy",rel:"G",qual:"G",qty:"G",dur:"G",cons:"G",why:"NX-300 bench, all flow ranges; verified to recognised standards; includes lifetime and battery testing."},
+ {claim:"B-C2 Safe controlled IV administration, neonates to adults",rel:"A",qual:"A",qty:"G",dur:"G",cons:"A",why:"Clinical experience is NX-200 (relies on equivalence, Ch 12); mix of published series and passive vigilance; new cassette not represented in field data.",gap:"G-B-02"},
+ {claim:"B-C3 DERS reduces programming errors",rel:"A",qual:"A",qty:"A",dur:"R",cons:"G",why:"Summative usability in simulated use only; limited scenarios; no field data.",gap:"G-B-03"},
+ {claim:"B-C4 Alarms detect air-in-line and occlusion",rel:"G",qual:"G",qty:"G",dur:"G",cons:"A",why:"NX-300 bench; IFU, bench and CER values inconsistent (Ch 3) — resolve before submission.",gap:"G-B-04"},
+ {claim:"B-C5 Low rate of device-related serious AEs",rel:"A",qual:"R",qty:"G",dur:"G",cons:"A",why:"Predecessor data; passive reporting without exposure denominators.",gap:"G-B-05"}]);
+ gapG.set([{id:"G-B-02",claim:"B-C2",desc:"NX-300 clinical experience rests on NX-200; new cassette not represented in field data.",dims:"Rel A, Qual A, Cons A",remedy:"PMCF",why:"Equivalence to NX-200 established in Ch 12; residual uncertainty acceptable at certification. PMCF objective on NX-300 field performance, incl. neonatal low-rate alarms.",owner:"Clinical lead",due:"PMCF year 1"},
+ {id:"G-B-03",claim:"B-C3",desc:"No clinical-use evidence that NX-300 DERS reduces programming errors.",dims:"Rel A, Qual A, Qty A, Dur R",remedy:"Narrow the claim + PMCF",why:"State simulated-use findings only; multi-site PMCF analysis of DERS log data (alerts, overrides, reprogrammings). Not a primary benefit, so premarket data not required.",owner:"Clinical lead",due:"PMCF year 1"},
+ {id:"G-B-04",claim:"B-C4",desc:"Alarm values differ between IFU, bench report and CER draft.",dims:"Cons A",remedy:"Justify applicability",why:"Not an evidence gap but a consistency finding: correct the IFU and CER to the verified bench values (Ch 3) before submission.",owner:"RA lead",due:"Before submission"},
+ {id:"G-B-05",claim:"B-C5",desc:"SAE rate not estimable: no exposure denominators for NX-200 field data.",dims:"Qual R",remedy:"Justify applicability",why:"Establish device-days from event logs and installed base (Ch 14), then re-rate; targeted vigilance trending.",owner:"PMS lead",due:"Before CER v1.0"}]);colourSuff();$("#suffOut").innerHTML=""});
+$("#suffCheck").addEventListener("click",()=>{const p=[],reds=[];const gaps=new Set(gapG.rows.map(r=>r.id.trim()).filter(Boolean));
+ suffG.rows.forEach(r=>{if(!r.claim)return;const v=["rel","qual","qty","dur","cons"].map(k=>r[k]);const nm=esc(r.claim.split(" ")[0]);
+  if(v.some(x=>x)&&!r.why.trim())p.push(`${nm}: ratings without a written rationale.`);
+  if(v.some(x=>x==="A"||x==="R")&&!r.gap.trim())p.push(`${nm}: amber or red rating without a gap-register entry.`);
+  if(r.gap.trim()&&!gaps.has(r.gap.trim()))p.push(`${nm}: gap ID ${esc(r.gap)} not found in the gap register below.`);
+  if(v.includes("R"))reds.push(`${nm}: red cell — narrow, defer or generate new data; no narrative turns it green.`)});
+ $("#suffOut").innerHTML=(p.length?box("caution","<b>Points to resolve</b><ul>"+p.map(x=>"<li>"+x+"</li>").join("")+"</ul>"):box("ok","Every rating has a rationale, and every amber or red has a gap entry."))+(reds.length?box("note","<ul style='margin:0'>"+reds.map(x=>"<li>"+x+"</li>").join("")+"</ul>"):"")});
+
+/* ---------- 5. SEARCH LOG ---------- */
+const blockG=Grid("blockGrid",[{k:"label",label:"Block",w:70},{k:"concept",label:"Concept",w:140},{k:"string",label:"Search string",type:"area",w:480},{k:"n",label:"Results",type:"num",w:80}],{file:"T05_search_blocks"});
+const logG=Grid("logGrid",[{k:"line",label:"Line",w:50},{k:"search",label:"Search",type:"area",w:380},{k:"n",label:"Results",w:90},{k:"note",label:"Note",type:"area",w:220}],{file:"T05_search_log"});
+$("#srchEx").addEventListener("click",()=>{$("#sq").value="State of the art for the management of partial-thickness wounds with dressings (Vigella SOTA)";$("#sdb").value="PubMed (MEDLINE), pubmed.ncbi.nlm.nih.gov";$("#sdate").value="2026-11-10";$("#swho").value="Information specialist (contracted)";
+ blockG.set([{label:"P",concept:"Partial-thickness wounds",string:'("Burns"[Mesh] OR "Pressure Ulcer"[Mesh] OR "Lacerations"[Mesh] OR "skin tears"[tiab] OR "partial thickness"[tiab] OR "pressure injury"[tiab])',n:"90899"},
+  {label:"I",concept:"Dressings (revised)",string:'("Bandages"[Mesh] OR dressing[tiab] OR dressings[tiab] OR hydrogel[tiab] OR hydrocolloid[tiab] OR gauze[tiab])',n:""},
+  {label:"O",concept:"Outcomes",string:'("Wound Healing"[Mesh] OR healing[tiab] OR pain[tiab])',n:""},{label:"F",concept:"Design filter (SOTA layer)",string:'(systematic[sb] OR "Randomized Controlled Trial"[pt])',n:""}]);
+ logG.set([{line:"#1",search:"Block P",n:"90,899",note:"Population block alone"},{line:"#2",search:'Block I with "Hydrogels"[Mesh] included',n:"146,034",note:"Over-broad; materials-science records; heading removed"},{line:"#3",search:"#P AND Block I (revised) AND Block O",n:"3,637",note:"Core SOTA set"},
+  {line:"#4",search:"#3 AND Filter F, 2010 to 10 Nov 2026",n:"422",note:"Synthesis layer for benchmarks; screened first"},{line:"#5",search:"Known-item check: #3 AND five pre-identified SOTA sources (PMIDs)",n:"5 of 5",note:"Validation passed"},{line:"#6",search:'Device search: Vigella[tiab] OR "Meridian WoundTech"[ad]',n:"0",note:"No published device literature"}]);$("#srchOut").innerHTML=""});
+function checkStr(s){const p=[];let d=0;for(const c of s){if(c==="(")d++;if(c===")")d--;if(d<0){p.push("closing parenthesis before an opening one");break}}if(d>0)p.push(d+" unclosed parenthesis");
+ if((s.match(/"/g)||[]).length%2)p.push("odd number of quotation marks");const tags=[...s.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].toLowerCase());
+ const known=["mesh","mh","tiab","ti","ab","tw","pt","sb","ad","au","dp","la","majr","nm","sh","mesh:noexp","all","pdat","jour","ta","ot","rn","si"];tags.filter(t=>!known.includes(t)).forEach(t=>p.push(`field tag [${t}] not recognised for PubMed`));
+ if(/\b(and|or|not)\b/.test(s.replace(/"[^"]*"/g,"").replace(/\[[^\]]*\]/g,"")))p.push("lower-case and/or/not — PubMed reads Boolean operators only in capitals");
+ if(/\*\S*\*/.test(s))p.push("double truncation");if(/\b\w{1,3}\*/.test(s))p.push("very short truncated stem (e.g. 'ab*') retrieves unrelated words");return p}
+$("#srchCheck").addEventListener("click",()=>{const r=[];blockG.rows.forEach(b=>{if(!b.string.trim())return;const p=checkStr(b.string);r.push(`<li><b>Block ${esc(b.label||"?")}</b>: ${p.length?p.join("; "):"no syntax problems found"}</li>`)});
+ $("#srchOut").innerHTML=r.length?box("out","<ul style='margin:0'>"+r.join("")+"</ul>"):box("note","Add at least one block.")});
+$("#srchCombine").addEventListener("click",()=>{const parts=blockG.rows.filter(b=>b.string.trim()&&!/filter/i.test(b.concept));const s=parts.map(b=>b.string.trim()).join(" AND ");if(!s)return;
+ const url="https://pubmed.ncbi.nlm.nih.gov/?term="+encodeURIComponent(s);$("#srchOut").innerHTML=box("out",`<b>Combined (filter blocks left out):</b>\n${esc(s)}\n\n<a href="${url}" target="_blank" rel="noopener">Run in PubMed</a> (opens PubMed in a new tab; record the result in the log)`)});
+$("#srchMd").addEventListener("click",()=>{const head=`# Literature search protocol and log\n\n- Question: ${$("#sq").value}\n- Database: ${$("#sdb").value}\n- Date run: ${$("#sdate").value}\n- Searcher: ${$("#swho").value}\n\n## Search blocks\n\n`;
+ download("T05_search_protocol_log.md",head+blockG.md()+"\n\n## Search log\n\n"+logG.md()+"\n")});
+
+/* ---------- 6. PRISMA ---------- */
+const dbG=Grid("dbGrid",[{k:"src",label:"Database or register",w:200},{k:"n",label:"Records identified",type:"num",w:110},{k:"note",label:"Note",w:200}],{file:"prisma_sources",onChange:prisma,start:3});
+const exG=Grid("exGrid",[{k:"reason",label:"Reason for exclusion",w:260},{k:"n",label:"Reports",type:"num",w:90}],{file:"prisma_fulltext_exclusions",onChange:prisma,start:3});
+["#prDup","#prEx1","#prNR","#prIncRep","#prOther","#prOtherTxt","#prStudies","#prRoles"].forEach(s=>$(s).addEventListener("input",prisma));
+let prismaSVG="";
+function prisma(){const ident=dbG.rows.reduce((a,r)=>a+(num(r.n)||0),0);const dup=num($("#prDup").value)||0,ex1=num($("#prEx1").value)||0,nr=num($("#prNR").value)||0;const exFT=exG.rows.reduce((a,r)=>a+(num(r.n)||0),0);
+ const scr=ident-dup,sought=scr-ex1,assessed=sought-nr,inc=assessed-exFT;const incEntered=num($("#prIncRep").value);const other=num($("#prOther").value)||0;const msgs=[];
+ if(!ident){$("#prOut").innerHTML=box("note","Enter the records identified per source.");$("#prSvg").innerHTML="";return}
+ [["screened",scr],["sought for retrieval",sought],["assessed for eligibility",assessed],["included",inc]].forEach(([n,v])=>{if(v<0)msgs.push(`Negative count for records ${n}: check the numbers entered.`)});
+ if(isFinite(incEntered)&&incEntered!==inc)msgs.push(`Reports included from searches entered as ${int(incEntered)}, but the flow gives ${int(inc)} (${int(assessed)} assessed − ${int(exFT)} excluded). Reconcile before reporting.`);
+ $("#prOut").innerHTML=`<div class="kpi"><div><b>${int(ident)}</b><span>identified</span></div><div><b>${int(scr)}</b><span>screened</span></div><div><b>${int(sought)}</b><span>sought for retrieval</span></div><div><b>${int(assessed)}</b><span>full texts assessed</span></div><div><b>${int(inc+other)}</b><span>reports included in total</span></div></div>`+(msgs.length?box("warn",msgs.join("<br>")):box("ok","The flow adds up."));
+ const W=880,bw=330,x1=30,x2=470;const yy=[20,140,240,340,460];const B=(x,y,h,lines,fill)=>`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${fill}" stroke="#1F3864"/>`+lines.map((l,i)=>`<text x="${x+12}" y="${y+22+i*17}" font-size="13" fill="#1B2430"${i===0?' font-weight="600"':""}>${esc(l)}</text>`).join("");
+ const srcLines=dbG.rows.filter(r=>r.src||r.n).map(r=>`${r.src||"Source"}: ${int(num(r.n))}`);const exLines=exG.rows.filter(r=>r.reason||r.n).map(r=>`${r.reason||"Reason"}: ${int(num(r.n))}`);
+ const h1=Math.max(90,32+17*(srcLines.length+1));const exH=Math.max(70,32+17*(exLines.length+1));const yInc=Math.max(yy[4],yy[3]+exH+30);
+ const roles=$("#prRoles").value;const st=num($("#prStudies").value);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${yInc+130}" viewBox="0 0 ${W} ${yInc+130}"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1F3864"/></marker></defs>`;
+ s+=B(x1,yy[0],h1,["Records identified: "+int(ident),...srcLines],"#EAF1F9")+B(x2,yy[0],60,["Duplicates removed: "+int(dup)],"#fff");
+ const y2=yy[0]+h1+30;s+=B(x1,y2,60,["Records screened: "+int(scr)],"#fff")+B(x2,y2,60,["Excluded at title/abstract: "+int(ex1)],"#fff");
+ const y3=y2+90;s+=B(x1,y3,60,["Reports sought for retrieval: "+int(sought)],"#fff")+B(x2,y3,60,["Not retrieved: "+int(nr)],"#fff");
+ const y4=y3+90;s+=B(x1,y4,60,["Reports assessed for eligibility: "+int(assessed)],"#fff")+B(x2,y4,exH,["Full texts excluded: "+int(exFT),...exLines],"#fff");
+ const y5=Math.max(y4+90,y4+exH+20);const incLines=["Included: "+(isFinite(st)?int(st)+" studies ("+int(inc+other)+" reports)":int(inc+other)+" reports"),"From searches: "+int(inc)+(other?" · other sources: "+int(other):"")];if(roles)incLines.push(roles);
+ s+=B(x1,y5,32+17*incLines.length,incLines,"#EAF1F9");if(other)s+=B(x2,y5,60,["Other sources: "+int(other),$("#prOtherTxt").value||""],"#fff");
+ const arrow=(xa,ya,xb,yb)=>`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke="#1F3864" stroke-width="1.5" marker-end="url(#ar)"/>`;const cx=x1+bw/2;
+ s+=arrow(cx,yy[0]+h1,cx,y2)+arrow(cx,y2+60,cx,y3)+arrow(cx,y3+60,cx,y4)+arrow(cx,y4+60,cx,y5)+arrow(x1+bw,yy[0]+30,x2,yy[0]+30)+arrow(x1+bw,y2+30,x2,y2+30)+arrow(x1+bw,y3+30,x2,y3+30)+arrow(x1+bw,y4+30,x2,y4+30);if(other)s+=arrow(x2,y5+30,x1+bw,y5+30);
+ s+="</svg>";prismaSVG=s;$("#prSvg").innerHTML=s}
+$("#prEx").addEventListener("click",()=>{dbG.set([{src:"PubMed",n:"422",note:"real result, Ch 9"},{src:"Embase",n:"512",note:"[SYN]"},{src:"Cochrane Library",n:"148",note:"[SYN]"},{src:"Trial registries",n:"37",note:"[SYN]"}]);
+ $("#prDup").value=389;$("#prEx1").value=612;$("#prNR").value=3;$("#prIncRep").value=44;$("#prOther").value=1;$("#prOtherTxt").value="Manufacturer case series, n = 27";$("#prStudies").value=39;$("#prRoles").value="SOTA 38 studies (44 reports) · DEVICE 1 study";
+ exG.set([{reason:"Wrong population",n:"24"},{reason:"Wrong intervention or device",n:"9"},{reason:"Wrong outcome",n:"14"},{reason:"Wrong study design",n:"11"},{reason:"Duplicate cohort (linked)",n:"8"},{reason:"Insufficient data",n:"5"}]);prisma()});
+$("#prDl").addEventListener("click",()=>prismaSVG?download("prisma_flow.svg",prismaSVG,"image/svg+xml"):null);
+$("#trkDl").addEventListener("click",()=>download("T06_screening_tracker.csv",toCSV(["Record ID","Source database","Title","Stage","Reviewer 1 decision","Reviewer 2 decision","Conflict (Y/N)","Resolution","Resolved by","Reason for exclusion (full text)","Linked cohort ID","Final decision","Role tag (SOTA/DEVICE/EQUIVALENT)"],[]),"text/csv"));
+$("#extDl").addEventListener("click",()=>download("T07_extraction_sheet.csv",toCSV(["Study ID","Report IDs (linked)","Role tag","Design","Population and setting","n","Device and version","Comparator","Outcome (as CEP defines it)","Outcome definition used by study","Time point","Result with CI","Adverse events","Source location (page/table)","Extracted by","Checked by","Notes"],[]),"text/csv"));
+function kappa(){const a=num($("#ka").value),b=num($("#kb").value),c=num($("#kc").value),d=num($("#kd").value);if([a,b,c,d].some(x=>!isFinite(x)||x<0)){$("#kOut").innerHTML="";return}
+ const n=a+b+c+d;if(!n)return;const po=(a+d)/n,pe=((a+b)/n)*((a+c)/n)+((c+d)/n)*((b+d)/n);const k=(po-pe)/(1-pe);const se=Math.sqrt(po*(1-po)/(n*(1-pe)**2));
+ const lab=k<0?"poor":k<=0.2?"slight":k<=0.4?"fair":k<=0.6?"moderate":k<=0.8?"substantial":"almost perfect";const prevInc=(a+b+a+c)/(2*n);
+ $("#kOut").innerHTML=`<div class="kpi"><div><b>${fmt(po,2)}</b><span>observed agreement p<sub>o</sub></span></div><div><b>${fmt(pe,3)}</b><span>chance agreement p<sub>e</sub></span></div><div><b>${fmt(k,2)}</b><span>Cohen's kappa (${lab})</span></div><div><b>${fmt(k-Z*se,2)} to ${fmt(k+Z*se,2)}</b><span>approx. 95 % CI</span></div></div>`+
+ (prevInc<0.1||prevInc>0.9?box("caution","Most records fall in one category, so chance agreement is high and kappa can be modest despite high raw agreement. Report both, with the 2×2 table (Chapter 10, question 4)."):"")+box("note","Report it as: “κ = "+fmt(k,2)+" on a "+n+"-record calibration sample, with raw agreement "+fmt(po,2)+".” Bands: Landis and Koch (1977).")}
+["#ka","#kb","#kc","#kd"].forEach(s=>$(s).addEventListener("input",kappa));
+$("#kEx").addEventListener("click",()=>{$("#ka").value=18;$("#kb").value=7;$("#kc").value=5;$("#kd").value=70;kappa()});
+
+/* ---------- 7. APPRAISAL ---------- */
+const LSH=["L","S","H"],DIN=["D","I","N"];
+function qualOf(r){const v=["q1","q2","q3","q4","q5","q6","q7"].map(k=>r[k]);if(v.some(x=>!x))return"";const h=v.filter(x=>x==="H").length;if(!h&&v.every(x=>x==="L"))return"High";if(!h)return"Moderate";return h===1?"Low":"Very low"}
+function relOf(r){const v=["r1","r2","r3","r4","r5"].map(k=>r[k]);if(v.some(x=>!x))return"";if(v.includes("N"))return"Not relevant";const i=v.filter(x=>x==="I").length;if(i>=3||(r.r1==="I"&&r.role==="DEVICE"))return"Low";return i===0?"High":"Medium"}
+function weightOf(r){const q=qualOf(r),rel=relOf(r);if(!q||!rel)return"";if(rel==="Not relevant")return"Not used for claim support";if(r.role==="SOTA"||rel==="Low")return"Contextual";
+ if(rel==="High")return(q==="High"||q==="Moderate")?"Pivotal":q==="Low"?"Supportive":"Supportive (limited)";return q==="Very low"?"Supportive (limited)":"Supportive"}
+const wc=w=>w==="Pivotal"?"cG":w.startsWith("Supportive")?"cA":w?"cR":"";
+const apG=Grid("apGrid",[{k:"src",label:"Source",w:150},{k:"role",label:"Role",type:"sel",opts:["DEVICE","EQUIVALENT","SOTA"]},{k:"claim",label:"Claim",w:60},
+ ...["q1","q2","q3","q4","q5","q6","q7"].map((k,i)=>({k,label:"Q"+(i+1),type:"sel",opts:LSH})),{k:"Q",label:"Quality",type:"calc",fn:r=>({t:qualOf(r)})},
+ ...["r1","r2","r3","r4","r5"].map((k,i)=>({k,label:"R"+(i+1),type:"sel",opts:DIN})),{k:"Rel",label:"Relevance",type:"calc",fn:r=>({t:relOf(r)})},{k:"W",label:"Suggested weight",type:"calc",fn:r=>{const w=weightOf(r);return{t:w,cls:wc(w)}}},
+ {k:"wfinal",label:"Final weight (if overridden)",w:120},{k:"lim",label:"Limitations that travel with the source",type:"area",w:240}],{file:"T08_appraisal_table",start:2,onChange:apSummary});
+function apSummary(){const by={};apG.rows.forEach(r=>{if(!r.claim)return;(by[r.claim]=by[r.claim]||[]).push(r.wfinal||weightOf(r))});
+ const lines=Object.entries(by).map(([c,ws])=>{const piv=ws.filter(w=>w==="Pivotal").length,sup=ws.filter(w=>/^Supportive$/.test(w)).length,lim=ws.filter(w=>/limited/.test(w)).length;
+  return `<li><b>${esc(c)}</b>: ${piv} pivotal, ${sup} supportive, ${lim} supportive (limited), ${ws.length-piv-sup-lim} other.`+(piv?"":` <span class="pill R">No pivotal source</span> — a candidate for “insufficient” in the Chapter 8 analysis unless supportive sources jointly carry it, with limitations stated.`)+"</li>"});
+ $("#apOut").innerHTML=lines.length?box("out","<b>Per claim</b><ul style='margin:4px 0 0'>"+lines.join("")+"</ul>"):""}
+$("#apEx").addEventListener("click",()=>{apG.set([
+ {src:"S1 RCT smart vs conventional pump, adult ICU, n = 480, other manufacturer",role:"SOTA",claim:"B-C5",q1:"L",q2:"L",q3:"S",q4:"L",q5:"L",q6:"S",q7:"L",r1:"I",r2:"I",r3:"I",r4:"D",r5:"D",lim:"Other manufacturer's pump, no equivalence; medication errors, not device-related SAEs. SOTA benchmark only."},
+ {src:"S2 Cohort NX-200, 6 hospitals, 3 years, incident-report outcomes",role:"EQUIVALENT",claim:"B-C5",q1:"H",q2:"S",q3:"H",q4:"H",q5:"L",q6:"L",q7:"S",r1:"I",r2:"D",r3:"I",r4:"D",r5:"D",lim:"Voluntary incident reports; no exposure denominator; event rates cannot be estimated; usable for failure-mode description. Must not be cited as showing a low SAE rate."},
+ {src:"S3 Case series NX-300, 20 neonatal infusions, manufacturer specialist",role:"DEVICE",claim:"B-C5",q1:"S",q2:"H",q3:"S",q4:"L",q5:"S",q6:"H",q7:"H",r1:"D",r2:"I",r3:"I",r4:"D",r5:"D",lim:"Selected cases; manufacturer-run; n too small for any rate."},
+ {src:"S4 Complaints trend NX-200, 36 months, counts by month",role:"EQUIVALENT",claim:"B-C5",q1:"H",q2:"H",q3:"S",q4:"H",q5:"S",q6:"S",q7:"H",r1:"I",r2:"D",r3:"I",r4:"D",r5:"D",lim:"No denominator; under-reporting unknown. Signal detection only."}]);apSummary()});
+
+/* ---------- 8. EQUIVALENCE ---------- */
+const EQRES=["Same","Similar — justified","Different — not justified","Cannot compare — access insufficient"];
+const eqG=Grid("eqGrid",[{k:"dom",label:"Domain",type:"sel",opts:["Technical","Biological","Clinical"]},{k:"ch",label:"Characteristic",w:170},{k:"dev",label:"Your device",type:"area",w:150},{k:"cand",label:"Candidate",type:"area",w:150},{k:"diff",label:"Difference and possible mechanism",type:"area",w:170},
+ {k:"ev",label:"Evidence of no clinically significant difference",type:"area",w:200},{k:"acc",label:"Access level",type:"sel",opts:["Own technical file","Contract","Public information","Own testing of purchased samples","None"]},{k:"ver",label:"Verifiable?",type:"sel",opts:["Yes","Partly","No"]},{k:"res",label:"Result",type:"sel",opts:EQRES}],{file:"T09_equivalence_matrix",start:3});
+const ANNEX3=[["Technical","Design"],["Technical","Conditions of use"],["Technical","Specifications and properties (physicochemical, energy, tensile strength, viscosity, surface, wavelength)"],["Technical","Software algorithms"],["Technical","Deployment methods"],["Technical","Principles of operation and critical performance requirements"],
+ ["Biological","Materials or substances in contact with the same tissues or body fluids"],["Biological","Kind and duration of contact"],["Biological","Release characteristics (incl. degradation products and leachables)"],["Clinical","Clinical condition or purpose (incl. severity and stage)"],["Clinical","Site in the body"],["Clinical","Population (age, anatomy, physiology)"],["Clinical","Kind of user"],["Clinical","Relevant critical performance for the expected clinical effect"]];
+$("#eqBlank").addEventListener("click",()=>{eqG.set(ANNEX3.map(([d,c])=>({dom:d,ch:c})));$("#eqOut").innerHTML=""});
+$("#eqExA").addEventListener("click",()=>{$("#eqDev").value="Infusa NX-300";$("#eqCand").value="Infusa NX-200 (own predecessor, MDR-certified)";$("#eqSame").value="Yes";$("#eqHigh").value="No";$("#eqAvoid").value="No";$("#eqContract").value="";
+ eqG.set([{dom:"Technical",ch:"Principle of operation",dev:"Linear peristaltic, volumetric",cand:"Same",diff:"None",ev:"Design documentation",acc:"Own technical file",ver:"Yes",res:"Same"},
+ {dom:"Technical",ch:"Pumping mechanism",dev:"Cassette v2 (redesigned finger/plate assembly; does not contact fluid)",cand:"Cassette v1",diff:"Geometry and pump-side materials; could alter occlusion pressure and time-to-alarm at very low neonatal rates",ev:"Bench: accuracy across flow range and back-pressures; occlusion and air-in-line detection incl. 0.1 and 1 mL/h time-to-alarm vs NX-200; lifetime testing — same acceptance criteria",acc:"Own technical file",ver:"Yes",res:"Similar — justified"},
+ {dom:"Technical",ch:"Specifications",dev:"0.1–999 mL/h; ±5 %",cand:"Same",diff:"None",ev:"Verification reports",acc:"Own technical file",ver:"Yes",res:"Same"},
+ {dom:"Technical",ch:"Software — delivery control",dev:"v4.2",cand:"v3.x",diff:"Refactored; same control logic",ev:"Software verification; regression testing; algorithm comparison",acc:"Own technical file",ver:"Yes",res:"Similar — justified"},
+ {dom:"Technical",ch:"Software — DERS",dev:"New UI and alert logic",cand:"Drug library with hard/soft limits",diff:"Alert thresholds and presentation",ev:"Summative usability; algorithm comparison. Safety function only — B-C3 benefit not covered",acc:"Own technical file",ver:"Yes",res:"Similar — justified"},
+ {dom:"Biological",ch:"Fluid-contacting materials",dev:"Dedicated administration set, unchanged",cand:"Same set",diff:"None",ev:"Set specifications and biocompatibility file",acc:"Own technical file",ver:"Yes",res:"Same"},
+ {dom:"Clinical",ch:"Condition, population, user, critical performance",dev:"Controlled IV administration; neonates–adults; qualified HCPs; accuracy and alarm detection",cand:"Same",diff:"None",ev:"IFU, intended purpose, usability, bench",acc:"Own technical file",ver:"Yes",res:"Same"}]);eqAssess()});
+$("#eqExB").addEventListener("click",()=>{$("#eqDev").value="Corvesta-H";$("#eqCand").value="Velantis Primary Stem (Kestrel Orthopaedics; public information only)";$("#eqSame").value="No";$("#eqHigh").value="Yes";$("#eqAvoid").value="Yes";$("#eqContract").value="No";
+ eqG.set([{dom:"Technical",ch:"Design",dev:"Double-tapered wedge, shortened distal geometry",cand:"Double-tapered wedge, standard length",diff:"Different stem length; load-transfer effect unknown",ev:"None available for the candidate",acc:"Public information",ver:"Partly",res:"Different — not justified"},
+ {dom:"Technical",ch:"Coating",dev:"Ti plasma-spray + HA, ArcorMed specification",cand:"Ti plasma-spray + HA; thickness and porosity not published",diff:"Cannot be established",ev:"—",acc:"Public information",ver:"No",res:"Cannot compare — access insufficient"},
+ {dom:"Technical",ch:"Neck taper",dev:"Modified taper",cand:"Different taper",diff:"Interaction with head choices unknown",ev:"—",acc:"Public information",ver:"Partly",res:"Different — not justified"},
+ {dom:"Biological",ch:"Materials",dev:"Forged Ti-6Al-4V; HA",cand:"Ti alloy (grade and process not verifiable)",diff:"Same material cannot be confirmed",ev:"—",acc:"Public information",ver:"No",res:"Cannot compare — access insufficient"},
+ {dom:"Clinical",ch:"Condition, site, population, user",dev:"Primary THA",cand:"Primary THA; similar indications",diff:"None material",ev:"Public IFU and literature",acc:"Public information",ver:"Partly",res:"Similar — justified"}]);eqAssess()});
+function eqAssess(){const rows=eqG.rows.filter(r=>r.ch);const p=[],warn=[];if(!rows.length){$("#eqOut").innerHTML=box("note","Add characteristics, or load the Annex XIV §3 list.");return}
+ ["Technical","Biological","Clinical"].forEach(d=>{if(!rows.some(r=>r.dom===d))warn.push(`No ${d.toLowerCase()} characteristics listed — all three sets must be met by the same device.`)});
+ const bad=rows.filter(r=>r.res==="Different — not justified"),noacc=rows.filter(r=>r.res==="Cannot compare — access insufficient"||r.acc==="None"||r.ver==="No"),unset=rows.filter(r=>!r.res),noev=rows.filter(r=>r.res==="Similar — justified"&&!r.ev.trim());
+ if(noacc.length)p.push(`Access insufficient for ${noacc.length} characteristic(s): ${noacc.map(r=>esc(r.ch)).join("; ")}.`);if(bad.length)p.push(`Differences without evidence of no clinically significant effect: ${bad.map(r=>esc(r.ch)).join("; ")}.`);
+ if(noev.length)warn.push(`“Similar — justified” without evidence for: ${noev.map(r=>esc(r.ch)).join("; ")}. Assertion is not evidence (question 3, §12.2).`);if(unset.length)warn.push(`${unset.length} characteristic(s) without a result.`);
+ const contractFail=$("#eqSame").value==="No"&&$("#eqHigh").value==="Yes"&&$("#eqAvoid").value==="Yes"&&$("#eqContract").value!=="Yes";if(contractFail)p.push("Class III or implantable, another manufacturer, used to avoid a clinical investigation, and no contract for full, ongoing access: not permitted under Art. 61(5).");
+ let v;if(p.length)v=box("warn","<b>Equivalence not demonstrated.</b><ul>"+p.map(x=>"<li>"+x+"</li>").join("")+"</ul>Record an explicit non-reliance statement; use the candidate's data only as state-of-the-art context; generate device-specific evidence or narrow the claims.");
+ else if(unset.length||warn.length)v=box("caution","<b>Incomplete.</b> Resolve the points below before concluding.");else v=box("ok","<b>Equivalence supported on the entries made.</b> State which claims it covers (it may not cover all), record versions compared, and re-confirm at each CER update.");
+ $("#eqOut").innerHTML=v+(warn.length?box("caution",warn.join("<br>")):"")}
+$("#eqCheck").addEventListener("click",eqAssess);
+
+/* ---------- 9. RATES ---------- */
+function propCalc(){const x=num($("#pX").value),n=num($("#pN").value);if(!(n>0)||!(x>=0)||x>n){$("#pOut").innerHTML="";return}const [lo,hi]=cpCI(x,n);let h=`<div class="kpi"><div><b>${pct(x/n,2)}</b><span>${int(x)} / ${int(n)}</span></div><div><b>${pct(lo,2)} to ${pct(hi,2)}</b><span>exact 95 % CI (Clopper–Pearson)</span></div></div>`;
+ if(x===0){const r3=3/n,one=1-Math.pow(0.05,1/n),two=1-Math.pow(0.025,1/n);h+=box("caution",`<b>Zero events.</b> Rule of three: upper bound ≈ 3/${int(n)} = ${pct(r3,1)}. Exact one-sided 95 % upper bound ${pct(one,1)}; exact two-sided upper bound ${pct(two,1)}.<br>Write: “No events in ${int(n)} patients (exact 95 % CI 0 to ${pct(two,1)}).” Not: “no events — the device is safe.”`)}
+ else h+=box("note",`Write: “${int(x)} of ${int(n)} (${pct(x/n,1)}; 95 % CI ${pct(lo,1)} to ${pct(hi,1)})”.`+(n<30?" Small n: the interval is wide; say so in the conclusion.":""));$("#pOut").innerHTML=h}
+["#pX","#pN"].forEach(s=>$(s).addEventListener("input",propCalc));$$("[data-rp]").forEach(b=>b.addEventListener("click",()=>{const [x,n]=b.dataset.rp.split(",");$("#pX").value=x;$("#pN").value=n;propCalc()}));
+function rateCalc(){const k=num($("#rK").value),T=num($("#rT").value),per=num($("#rPer").value),u=$("#rUnit").value||"units";if(!(T>0)||!(k>=0)){$("#rOut").innerHTML="";return}
+ const [lo,hi]=poisCI(k);const r=k/T*per,rl=lo/T*per,rh=hi/T*per;const d=r<0.1?3:2;let h=`<div class="kpi"><div><b>${fmt(r,d)}</b><span>per ${int(per)} ${esc(u)}</span></div><div><b>${fmt(rl,d)} to ${fmt(rh,d)}</b><span>exact Poisson 95 % CI</span></div></div>`;
+ const c=num($("#rCrit").value);if(isFinite(c)){h+=rh<=c?box("ok",`Upper 95 % bound ${fmt(rh,d)} is within the criterion (≤ ${c}): <b>criterion met</b>.`):r<=c?box("caution",`Point estimate within the criterion but the upper bound ${fmt(rh,d)} exceeds ${c}: <b>inconclusive</b> — apply the CEP's “inconclusive” rule.`):box("warn",`Point estimate ${fmt(r,d)} exceeds the criterion (${c}): <b>criterion not met</b>.`);h+=box("note","Whether the criterion is judged on the point estimate or the upper bound must be pre-specified in the CEP (Chapter 6).")}
+ h+=box("note",`Write: “${int(k)} events in ${int(T)} ${esc(u)} (${fmt(r,d)} per ${int(per)}; exact 95 % CI ${fmt(rl,d)} to ${fmt(rh,d)}).” State where the exposure figure comes from.`);$("#rOut").innerHTML=h}
+["#rK","#rT","#rPer","#rUnit","#rCrit"].forEach(s=>$(s).addEventListener("input",rateCalc));$$("[data-rr]").forEach(b=>b.addEventListener("click",()=>{const [k,t]=b.dataset.rr.split(",");$("#rK").value=k;$("#rT").value=t;$("#rPer").value="1000";$("#rUnit").value="device-days";$("#rCrit").value="0.05";rateCalc()}));
+function cmpCalc(){const t=$("#cType").value,a=num($("#c1e").value),n1=num($("#c1d").value),c=num($("#c2e").value),n2=num($("#c2d").value);if(![a,n1,c,n2].every(isFinite)||n1<=0||n2<=0){$("#cOut").innerHTML="";return}
+ if(a===0||c===0){$("#cOut").innerHTML=box("caution","A group has zero events: the log-scale interval is undefined. Report each group's exact interval instead (calculator 1 or 2).");return}
+ const [r,lo,hi]=t==="rr"?katz(a,n1,c,n2):rateRatio(a,n1,c,n2);const n1n=$("#c1n").value||"Group 1",n2n=$("#c2n").value||"Group 2";
+ $("#cOut").innerHTML=`<div class="kpi"><div><b>${fmt(r,2)}</b><span>${t==="rr"?"risk ratio":"rate ratio"}, ${esc(n1n)} vs ${esc(n2n)}</span></div><div><b>${fmt(lo,2)} to ${fmt(hi,2)}</b><span>95 % CI (${t==="rr"?"Katz log":"log-scale Wald"})</span></div></div>`+
+  (lo>1?box("caution","The interval excludes 1: a difference beyond chance. Before concluding, check confounding — centre, case-mix, surgeon experience (Chapter 16).") :hi<1?box("note","The interval lies below 1."):box("note","The interval includes 1: compatible with no difference, and with a difference as large as the upper bound. Say both."))+box("note","Subgroup ratios are hypotheses unless pre-specified; report how many subgroups were examined.")}
+["#cType","#c1n","#c1e","#c1d","#c2n","#c2e","#c2d"].forEach(s=>$(s).addEventListener("input",cmpCalc));
+const setCmp=(t,a,b,c,d,e,f)=>{$("#cType").value=t;$("#c1n").value=a;$("#c1e").value=b;$("#c1d").value=c;$("#c2n").value=d;$("#c2e").value=e;$("#c2d").value=f;cmpCalc()};
+$("#cmpEx1").addEventListener("click",()=>setCmp("rr","Corvesta-H",26,2900,"Classic",105,21000));$("#cmpEx2").addEventListener("click",()=>setCmp("rr","Corvesta-H women ≥ 75",9,380,"Classic women ≥ 75",30,2700));$("#cmpEx3").addEventListener("click",()=>setCmp("irr","2025",24,920000,"2024",12,400000));
+function repCalc(){const k=num($("#repK").value),u=num($("#repU").value),per=num($("#repPer").value);if(!(u>0)||!(k>=0)){$("#repOut").innerHTML="";return}
+ const r1=k/u*1e5;let h=`<div class="kpi"><div><b>${fmt(r1,1)}</b><span>per 100,000 units sold</span></div>`;if(per>0){const ep=u/per;h+=`<div><b>${int(ep)}</b><span>estimated patients/episodes</span></div><div><b>${fmt(k/ep*1e5,1)}</b><span>per 100,000 patients/episodes</span></div>`}
+ h+="</div>"+box("caution","These are <b>reporting rates</b>, not incidence: complaints are passive and under-reported, so the true rate is higher by an unknown factor. Per-unit and per-patient figures can differ twelvefold for the same data — choose the denominator that matches the risk (Chapter 14).");$("#repOut").innerHTML=h}
+["#repK","#repU","#repPer"].forEach(s=>$(s).addEventListener("input",repCalc));$("#repEx").addEventListener("click",()=>{$("#repK").value=18;$("#repU").value=1200000;$("#repPer").value=12;repCalc()});
+
+/* ---------- 10. PPV ---------- */
+function ppvCalc(){const se=num($("#se").value)/100,sp=num($("#sp").value)/100;const prevs=$("#prevs").value.split(/[,;\s]+/).map(num).filter(x=>x>0&&x<100).map(x=>x/100);if(!(se>0&&se<=1&&sp>0&&sp<=1)){$("#ppvOut").innerHTML="";$("#ppvSvg").innerHTML="";return}
+ const row=p=>{const tp=se*p*1000,fn=(1-se)*p*1000,fp=(1-sp)*(1-p)*1000,tn=sp*(1-p)*1000;return[p,tp/(tp+fp),tn/(tn+fn),tp,fp,fn,tn]};
+ let h='<div class="tbl"><table><tr><th>Prevalence</th><th>PPV</th><th>NPV</th><th>Per 1,000 studies: true flags</th><th>false flags</th><th>missed</th></tr>'+prevs.map(p=>{const r=row(p);return`<tr><td>${pct(p,1)}</td><td><b>${pct(r[1],0)}</b></td><td>${pct(r[2],1)}</td><td>${fmt(r[3],0)}</td><td>${fmt(r[4],0)}</td><td>${fmt(r[5],0)}</td></tr>`}).join("")+"</table></div>";
+ const p0=prevs[0];if(p0){const r=row(p0);h+=box("note",`At ${pct(p0,0)} prevalence, about ${fmt(r[4]/Math.max(r[3],1e-9),0)} false flags occur for every true one. A claim stated only as sensitivity ${pct(se,0)} / specificity ${pct(sp,0)} does not tell the user this. Report PPV for the intended setting, and treat clinical benefit (e.g. faster review) as a separate claim needing its own evidence (Chapter 15).`)}
+ $("#ppvOut").innerHTML=h;const W=640,H=260,L=50,B=40,pts=[];for(let i=1;i<=100;i++){const p=i/200;pts.push([p,row(p)[1]])}
+ const X=p=>L+(p/0.5)*(W-L-20),Y=v=>H-B-v*(H-B-20);let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" role="img" aria-label="PPV against prevalence"><rect width="100%" height="100%" fill="#fff"/>`;
+ for(let v=0;v<=1;v+=0.25)s+=`<line x1="${L}" x2="${W-20}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6EBF1"/><text x="${L-8}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5B6673">${v*100}%</text>`;
+ for(let p=0;p<=0.5;p+=0.1)s+=`<text x="${X(p)}" y="${H-B+16}" font-size="11" text-anchor="middle" fill="#5B6673">${Math.round(p*100)}%</text>`;
+ s+=`<text x="${(W+L)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="#1B2430">Prevalence in the setting of use</text><text x="14" y="${(H-B)/2}" font-size="12" fill="#1B2430" transform="rotate(-90 14 ${(H-B)/2})" text-anchor="middle">PPV</text>`;
+ s+=`<polyline fill="none" stroke="#2E75B6" stroke-width="2.5" points="${pts.map(([p,v])=>X(p)+","+Y(v)).join(" ")}"/>`;prevs.filter(p=>p<=0.5).forEach(p=>{const v=row(p)[1];s+=`<circle cx="${X(p)}" cy="${Y(v)}" r="4.5" fill="#B45309"/><text x="${X(p)+7}" y="${Y(v)-7}" font-size="12" fill="#B45309" font-weight="600">${Math.round(v*100)}%</text>`});
+ $("#ppvSvg").innerHTML=s+"</svg>"}
+["#se","#sp","#prevs"].forEach(s=>$(s).addEventListener("input",ppvCalc));$("#ppvEx").addEventListener("click",()=>{$("#se").value=92;$("#sp").value=88;$("#prevs").value="2, 5, 20";ppvCalc()});
+
+/* ---------- 11. SYNTHESIS ---------- */
+const PC=["Same outcome family and compatible definitions","Compatible time points and populations","Comparative effect estimates (for a comparative claim, pool effects, not single arms)","Acceptable clinical and methodological similarity, judged by clinicians before looking at statistical heterogeneity"];
+$("#poolConds").innerHTML=PC.map((c,i)=>`<label><input type="checkbox" id="pc${i}"> ${i+1}. ${c}</label>`).join("");
+function poolVerdict(){const all=PC.every((_,i)=>$("#pc"+i).checked);$("#poolVerdict").innerHTML=all?box("ok","All four conditions met: pooling is defensible. Report the model and why, the pooled estimate with CI, and I² interpreted alongside the clinical reasons studies may differ."):box("caution","Not all conditions met: use <b>structured narrative synthesis</b> (SWiM; Campbell et al., BMJ 2020). Group by claim and outcome family, tabulate, and summarise direction of effect. This is a legitimate method, not a fallback.");return all}
+PC.forEach((_,i)=>$("#pc"+i).addEventListener("change",poolVerdict));
+const metaG=Grid("metaGrid",[{k:"st",label:"Study",w:120},{k:"out",label:"Outcome and time point",w:200},{k:"est",label:"Estimate",type:"num",w:80},{k:"lo",label:"95 % CI lower",type:"num",w:80},{k:"hi",label:"95 % CI upper",type:"num",w:80},{k:"inc",label:"Include?",type:"sel",opts:["Yes","No"],def:"Yes"}],{file:"T10_effect_estimates",start:3});
+$("#metaEx").addEventListener("click",()=>{$("#metaScale").value="ratio";metaG.set([{st:"W1 RCT, superficial burns, n = 80",out:"Time to re-epithelialisation (HR)",est:"1.4",lo:"0.9",hi:"2.2",inc:"Yes"},{st:"W2 RCT, skin tears, n = 60",out:"Healed at 14 days (RR)",est:"1.16",lo:"0.82",hi:"1.64",inc:"Yes"},{st:"W3 cohort, Cat. 2 pressure injuries",out:"% area reduction at 14 days (MD, points)",est:"9",lo:"-2",hi:"20",inc:"No"},{st:"W4 case series, n = 45",out:"Healed by 21 days, single arm (36/45)",est:"",lo:"",hi:"",inc:"No"}]);
+ PC.forEach((_,i)=>$("#pc"+i).checked=false);$("#pc2").checked=false;poolVerdict();$("#metaOut").innerHTML=box("caution","These four studies measure different outcomes on different scales at different time points (Chapter 13 worked example). Conditions 1 and 2 fail, so they are synthesised narratively. Pressing <b>Pool</b> will show what pooling W1 and W2 would produce — and why it should not be reported.")});
+$("#metaEx2").addEventListener("click",()=>{$("#metaScale").value="ratio";metaG.set([{st:"Practice RCT 1",out:"Complete healing at 14 days (RR)",est:"1.25",lo:"0.95",hi:"1.64",inc:"Yes"},{st:"Practice RCT 2",out:"Complete healing at 14 days (RR)",est:"1.10",lo:"0.80",hi:"1.51",inc:"Yes"},{st:"Practice RCT 3",out:"Complete healing at 14 days (RR)",est:"1.60",lo:"1.10",hi:"2.33",inc:"Yes"}]);PC.forEach((_,i)=>$("#pc"+i).checked=true);poolVerdict();$("#metaOut").innerHTML=box("note","Practice values for learning the calculator — not data from the book.")});
+$("#metaRun").addEventListener("click",()=>{const ratio=$("#metaScale").value==="ratio";const rows=metaG.rows.filter(r=>r.inc!=="No").map(r=>({st:r.st,e:num(r.est),l:num(r.lo),h:num(r.hi)})).filter(r=>[r.e,r.l,r.h].every(isFinite)&&r.l<r.h);
+ if(rows.length<2){$("#metaOut").innerHTML=box("caution","Need at least two included studies with an estimate and a 95 % CI.");return}if(ratio&&rows.some(r=>r.l<=0)){$("#metaOut").innerHTML=box("warn","Ratio estimates and limits must be positive.");return}
+ const y=rows.map(r=>ratio?Math.log(r.e):r.e),se=rows.map(r=>ratio?(Math.log(r.h)-Math.log(r.l))/(2*Z):(r.h-r.l)/(2*Z));const w=se.map(s=>1/(s*s)),sw=w.reduce((a,b)=>a+b,0);
+ const fe=w.reduce((a,wi,i)=>a+wi*y[i],0)/sw,sefe=Math.sqrt(1/sw);const Q=w.reduce((a,wi,i)=>a+wi*(y[i]-fe)**2,0),df=rows.length-1;const I2=Q>df?(Q-df)/Q:0;
+ const C=sw-w.reduce((a,b)=>a+b*b,0)/sw;const tau2=Math.max(0,(Q-df)/C);const wr=se.map(s=>1/(s*s+tau2)),swr=wr.reduce((a,b)=>a+b,0);const re=wr.reduce((a,wi,i)=>a+wi*y[i],0)/swr,sere=Math.sqrt(1/swr);
+ const tr=v=>ratio?Math.exp(v):v;const f=v=>fmt(tr(v),2);const verdictOk=poolVerdict();
+ $("#metaOut").innerHTML=(verdictOk?"":box("warn","<b>Not all four pooling conditions are ticked.</b> The numbers below are shown for learning only; do not report them as a pooled estimate."))+
+ `<div class="kpi"><div><b>${f(fe)}</b><span>fixed effect (${f(fe-Z*sefe)} to ${f(fe+Z*sefe)})</span></div><div><b>${f(re)}</b><span>random effects, DerSimonian–Laird (${f(re-Z*sere)} to ${f(re+Z*sere)})</span></div><div><b>${fmt(I2*100,0)} %</b><span>I² · Q = ${fmt(Q,2)}, df = ${df}</span></div><div><b>${fmt(tau2,3)}</b><span>τ²${ratio?" (log scale)":""}</span></div></div>`+
+ box("note",`I² describes inconsistency beyond chance; with ${rows.length} studies it is imprecise. Explain heterogeneity clinically (wound type, severity, technique, follow-up, device version) before relying on the random-effects estimate.`)});
+const ledG=Grid("ledGrid",[{k:"claim",label:"Claim / outcome",w:110},{k:"def",label:"Outcome family and definition",type:"area",w:170},{k:"src",label:"Contributing sources (roles, weights)",type:"area",w:170},{k:"meth",label:"Synthesis method",type:"sel",opts:["Meta-analysis","Structured narrative","Single study"]},{k:"res",label:"Result",type:"area",w:170},
+ {k:"cert",label:"Certainty",type:"sel",opts:["High","Moderate","Low","Very low"]},{k:"why",label:"Certainty reasons",type:"area",w:150},{k:"word",label:"Conclusion wording (copied into the CER)",type:"area",w:220},{k:"lim",label:"Limitations",type:"area",w:150},{k:"crit",label:"CEP criterion met?",type:"sel",opts:["Met","Not met","Inconclusive"]}],{file:"T10_conclusions_ledger",start:1});
+$("#ledEx").addEventListener("click",()=>ledG.set([{claim:"A-C4 faster re-epithelialisation vs gauze",def:"Time to complete re-epithelialisation, superficial burns (CEP §6)",src:"W1 RCT burns (hydrogel class, SOTA, contextual); W2–W4 different outcomes",meth:"Structured narrative",res:"W1 HR 1.4 (0.9–2.2) for hydrogel class; no Vigella comparative data",cert:"Low",why:"Single moderate-quality class study; imprecise; indirect (not Vigella)",word:"Supports a moist environment conducive to re-epithelialisation.",lim:"No device-specific comparative data",crit:"Not met"}]));
+
+/* ---------- 12. BENEFIT–RISK ---------- */
+const CERT=["High","Moderate","Low–moderate","Low","Very low"];
+const benG=Grid("brBen",[{k:"b",label:"Benefit",w:170},{k:"m",label:"Measure",w:150},{k:"size",label:"Size (with CI, n)",type:"area",w:170},{k:"comp",label:"Comparator / SOTA",w:140},{k:"dur",label:"Duration",w:90},{k:"cert",label:"Certainty",type:"sel",opts:CERT},{k:"why",label:"Why this certainty",type:"area",w:170}],{file:"benefits",start:2});
+const riskG=Grid("brRisk",[{k:"r",label:"Risk / side-effect",w:170},{k:"sev",label:"Severity",type:"sel",opts:["Minor","Moderate","Serious","Life-threatening"]},{k:"prob",label:"Probability (with CI)",type:"area",w:170},{k:"dur",label:"Duration",w:90},{k:"rev",label:"Reversible?",type:"sel",opts:["Yes","Partly","No"]},{k:"cert",label:"Certainty",type:"sel",opts:CERT},{k:"src",label:"Source",w:140}],{file:"risks",start:2});
+const popG=Grid("brPop",[{k:"g",label:"Subgroup / indication / setting",w:200},{k:"bal",label:"Balance",type:"sel",opts:["Favourable","Uncertain","Unfavourable"]},{k:"act",label:"Condition or action",type:"area",w:300}],{file:"populations",start:1});
+$("#brEx").addEventListener("click",()=>{benG.set([{b:"Pain relief and function (C-C3)",m:"Mean Oxford Hip Score gain at 1 year",size:"+21.4 (20.6 to 22.2); n = 640",comp:"Classic +21.9; within SOTA range",dur:"≥ 1 year",cert:"Moderate",why:"Registry PROMs, 58 % response; non-responders may differ"},{b:"Implant survival (C-C2, qualified)",m:"Revision for any reason at 2 years",size:"1.6 % (1.2 to 2.2)",comp:"Classic 1.3 %",dur:"2 years so far",cert:"Low–moderate",why:"Early follow-up; registry confounding"}]);
+ riskG.set([{r:"Early periprosthetic femoral fracture ≤ 1 year",sev:"Serious",prob:"0.90 % (0.59 to 1.31), 26/2,900; women ≥ 75: 2.37 % (1.09 to 4.45)",dur:"Revision surgery and recovery",rev:"Partly",cert:"Moderate",src:"Registry; crude RR vs Classic 1.79 (1.17–2.75); centre-adjusted 1.48 (0.92–2.38)"}]);
+ popG.set([{g:"Intended population overall",bal:"Favourable",act:"Benefit comparable with Classic and SOTA; fracture risk higher than Classic but within the range of cementless stems after centre adjustment."},{g:"Women ≥ 75 / reduced bone quality",bal:"Uncertain",act:"IFU warning and Dorr precaution; Dorr C contraindicated; PMCF objective ±1 percentage point."},{g:"New centres",bal:"Uncertain",act:"Mandatory training before first use."}]);
+ $("#brSota").value="Benefits comparable with the predecessor and within the SOTA range for cementless stems (Chapter 7). Early fracture risk exceeds the predecessor's; alternatives include cemented stems in elderly patients with poor bone quality.";
+ $("#brJ").value="Benefit–risk acceptable for the intended population; uncertain balance for women ≥ 75 and patients with reduced bone quality, managed by the conditions below.";$("#brC").value="IFU fracture warning; Dorr assessment precaution (Dorr C contraindicated); mandatory training for new centres; CAPA-0412 design investigation (FEA + cadaveric).";
+ $("#brU").value="Subgroup estimate imprecise (one of several subgroups examined); confounding by centre and case-mix not fully resolved; design mechanism not yet established.";$("#brT").value="Centre-adjusted RR > 1.5 with lower 95 % bound > 1.0, or a design mechanism found in CAPA-0412.";$("#brOut").innerHTML=""});
+$("#brRun").addEventListener("click",()=>{const p=[];const ben=benG.rows.filter(r=>r.b),risk=riskG.rows.filter(r=>r.r),pop=popG.rows.filter(r=>r.g);
+ if(!ben.length)p.push("No benefits entered.");if(!risk.length)p.push("No risks entered.");ben.filter(r=>!r.size.trim()).forEach(r=>p.push(`Benefit “${esc(r.b)}” has no size.`));ben.filter(r=>!r.cert).forEach(r=>p.push(`Benefit “${esc(r.b)}” has no certainty.`));
+ risk.filter(r=>!r.prob.trim()).forEach(r=>p.push(`Risk “${esc(r.r)}” has no probability.`));risk.filter(r=>!r.cert).forEach(r=>p.push(`Risk “${esc(r.r)}” has no certainty.`));if(!$("#brSota").value.trim())p.push("No state-of-the-art comparison.");
+ pop.filter(r=>r.bal!=="Favourable"&&!r.act.trim()).forEach(r=>p.push(`Subgroup “${esc(r.g)}” is not favourable but has no condition or action.`));if(!$("#brC").value.trim())p.push("No risk controls named.");if(!$("#brT").value.trim())p.push("No revisit triggers: a determination without triggers cannot be reopened in a controlled way.");
+ if(/\b(favourable|positive|acceptable)\b/i.test($("#brJ").value)&&!$("#brU").value.trim())p.push("A favourable judgment with no residual uncertainties stated — assessors will ask what is unknown.");
+ const L=a=>a.map(x=>"- "+x).join("\n");const txt=`BENEFIT–RISK DETERMINATION\n\n1. Benefits\n${L(ben.map(r=>`${r.b}: ${r.m}, ${r.size}${r.comp?"; comparator "+r.comp:""}. Certainty: ${r.cert||"?"}${r.why?" ("+r.why+")":""}.`))}\n\n2. Risks\n${L(risk.map(r=>`${r.r}: ${r.sev||"?"}; probability ${r.prob}; reversible: ${r.rev||"?"}. Certainty: ${r.cert||"?"}.${r.src?" Source: "+r.src+".":""}`))}\n\n3. State of the art\n${$("#brSota").value}\n\n4. Populations and indications\n${L(pop.map(r=>`${r.g}: ${r.bal||"?"}. ${r.act}`))}\n\n5. Determination with conditions\n${$("#brJ").value}\nRisk controls: ${$("#brC").value}\nResidual uncertainties: ${$("#brU").value}\nRevisit triggers: ${$("#brT").value}`;
+ $("#brOut").innerHTML=(p.length?box("caution","<b>Before this is final</b><ul>"+p.map(x=>"<li>"+x+"</li>").join("")+"</ul>"):box("ok","All five elements present, each benefit and risk with size and certainty, conditions and triggers stated."))+`<div class="out">${esc(txt)}</div><button class="btn alt" id="brDl">Download (text)</button>`;
+ $("#brDl").addEventListener("click",()=>download("benefit_risk_determination.txt",txt))});
+
+/* ---------- 13. 61(10) ---------- */
+const G10=[["0","Art. 61(4)","Is the device implantable or Class III? If yes, do the Art. 61(4) exemptions apply?","Classification; Chapter 20 analysis","Answer “Pass” if the device is neither Class III nor implantable, or if an Art. 61(4) exemption has been established."],
+ ["1","Risk management","Are all clinically relevant hazards identified, controlled and verified by nonclinical means, with no residual risk whose clinical consequence or probability can only be known from use in humans?","Risk management file; hazard list; verification reports",""],
+ ["2","Interaction with the body","Is contact minimal (nature, duration, site, invasiveness), with no energy or substance exchange and no physiological effect?","Device description; ISO 10993-1 biocompatibility evaluation",""],
+ ["3","Intended clinical performance","Can the intended performance be fully characterised on the bench or in simulation, without patient-dependent variability?","Performance specifications; test methods; standards",""],
+ ["4","Claims","Are all claims limited to technical performance — no clinical benefit, patient outcome or comparison with therapy?","Claims register (Ch 2); claims matrix (Ch 15)",""]];
+$("#g10Form").innerHTML=G10.map(([n,t,q,e,h])=>`<div class="card" style="background:#FBFCFE"><h3>Gate ${n} — ${t}</h3><p style="margin:0 0 6px">${q}</p><p class="note">Evidence to cite: ${e}${h?" · "+h:""}</p><div class="grid2"><div><label>Answer</label><select id="g10a${n}"><option></option><option>Pass</option><option>Fail</option><option>Uncertain</option></select></div><div><label>Reasoned answer, citing evidence</label><textarea id="g10r${n}"></textarea></div></div></div>`).join("")+`<label>Device</label><input id="g10dev">`;
+function g10(){const a=G10.map(([n])=>$("#g10a"+n).value),r=G10.map(([n])=>$("#g10r"+n).value.trim());const p=[];if(a.some(x=>!x)){$("#g10Out").innerHTML=box("note","Answer all five gates.");return}
+ G10.forEach(([n],i)=>{if(!r[i])p.push(`Gate ${n} has no written reasoning.`)});let v;
+ if(a.every(x=>x==="Pass"))v=box("ok","<b>Article 61(10) justification substantiated</b> on these answers. Record it in the technical documentation (Annex II); a CER is still required, and PMS and the PMCF evaluation (or a justification for not performing PMCF) still apply.");
+ else if(a[0]==="Fail")v=box("warn","<b>Gate 0 fails:</b> a Class III or implantable device without an Art. 61(4) exemption needs clinical investigation data. Article 61(10) is not available.");
+ else if(a[3]==="Fail"||a[4]==="Fail")v=box("warn","<b>Gate 3 or 4 fails:</b> performance depends on patients, or a claim goes beyond technical performance. In practice this device needs clinical data.");
+ else v=box("caution","<b>Burden of justification shifted.</b> One or more gates fail or are uncertain. Article 61(10) is not impossible, but the justification must explain why clinical data are not appropriate despite this — or follow the clinical-data route.");
+ $("#g10Out").innerHTML=v+(p.length?box("caution",p.join("<br>")):"")}
+$("#g10Run").addEventListener("click",g10);
+const G10EX={W:{dev:"Meridian WoundScale photo-reference sticker (teaching-only product)",a:["Pass","Pass","Pass","Pass","Pass"],r:["Class I (Rule 1); not implantable.","Hazards: scale inaccuracy, adhesive skin reaction, detachment. Controlled by print verification (±0.1 mm [SYN]), adhesion testing and biocompatibility; no residual risk that only human use could reveal.","Intact skin, ≤ 10 minutes, non-sterile printed polypropylene with acrylic adhesive; no energy or substance exchange; no physiological effect. ISO 10993-1 evaluation for surface contact, limited duration.","Accuracy of a printed length scale and colour patch is fully characterised by measurement; no patient-dependent variability.","Single claim WS-C1: technical only (provides an accurate reference scale). No clinical benefit claim."]},
+ N:{dev:"Infusa NX-300",a:["Pass","Fail","Fail","Fail","Fail"],r:["Class IIb, not implantable: gate 0 passes.","Residual risks (e.g. delayed occlusion alarm at neonatal rates, use errors) have clinical consequences known only from use.","Administers high-alert medicinal products intravenously to neonates through adults: physiological effect via delivered drugs.","Bench accuracy ±3.1 % against ±5 % specification, but clinical performance depends on users, patients and settings.","B-C2 and B-C5 are clinical safety and benefit claims beyond technical performance."]}};
+["W","N"].forEach(k=>$("#g10Ex"+k).addEventListener("click",()=>{const e=G10EX[k];$("#g10dev").value=e.dev;G10.forEach(([n],i)=>{$("#g10a"+n).value=e.a[i];$("#g10r"+n).value=e.r[i]});g10()}));
+$("#g10Md").addEventListener("click",()=>download("T12_Art61-10_worksheet.md",`# Article 61(10) justification worksheet\n\nDevice: ${$("#g10dev").value}\n\n`+G10.map(([n,t,q,e])=>`## Gate ${n} — ${t}\n\n**Question.** ${q}\n\n**Evidence to cite.** ${e}\n\n**Answer.** ${$("#g10a"+n).value||"—"}\n\n**Reasoning.** ${$("#g10r"+n).value||"_To be completed._"}\n`).join("\n")));
+
+/* ---------- 14. CER SKELETON ---------- */
+const SK=[["0","Administrative data and executive summary","A","Device, manufacturer, versions, dates. Summary of conclusions per claim and the benefit–risk determination, in the master-text wording."],["1","Evaluators and declarations","B","Names, qualifications against MEDDEV 2.7/1 rev. 4 A11 competence, declarations of interest, role of each person."],
+ ["2","Scope, device description, intended purpose, classification, claims","C","From the CEP. Variants and accessories. Changes since the last CER. Claims register (IDs and exact wording)."],["3","State of the art and benchmarks","C","Alternatives including conservative care; accepted outcome and safety benchmarks with sources."],
+ ["4","Clinical evaluation plan and type of evaluation","C","CEP reference and version; pathway; common specifications and standards applied.","pathway"],["5","Equivalence","C","Clinical, technical and biological characteristics, one device, characteristic by characteristic; data access evidence; claims covered.","eq"],
+ ["6","Literature: search, selection, appraisal","D","Protocol, databases, strings and dates; PRISMA flow; appraisal and contribution weights."],["7","Clinical investigations and manufacturer-held data","E","Investigations, case series, registries — design, population, results with CIs.","inv"],
+ ["8","PMS, vigilance and PMCF data","F","Safety data with denominators and exact CIs; trends; PMCF results.","leg"],["9","Analysis: safety, performance, benefit","D, E, F, H","Synthesis tables, conclusions ledger, claims-to-evidence matrix."],["10","Benefit–risk determination","H","Five elements, in order: benefits, risks, SOTA, populations, determination with conditions and triggers."],
+ ["11","Information materials","G","IFU, labels and SSCP checked against conclusions (alignment matrix).","sscp"],["12","Conclusions, gaps and PMCF needs","H, F","Conclusions per GSPR and per claim; gap register; PMCF objectives; date of next update and earlier-update triggers."],
+ ["13","Special procedures","I, J, K","Art. 54 CECP (I), Art. 61(10) (J), Art. 61(2) consultation (K).","special"],["Annexes","Search strings, screening logs, extraction tables, appraisal sheets, full reference list","D, E","Everything a reader needs to reproduce the evaluation."]];
+let skText="";
+function skeleton(){const d=$("#skDev").value||"[Device]",m=$("#skMan").value||"[Manufacturer]",c=$("#skCls").value||"[Class]",v=$("#skVer").value||"[version, date]";const eq=$("#skEq").checked,inv=$("#skInv").checked,leg=$("#skLeg").checked,s54=$("#sk54").checked,s10=$("#sk6110").checked,s2=$("#sk612").checked,sscp=$("#skSscp").checked;
+ let t=`# Clinical Evaluation Report — ${d}\n\n${m} · ${c} · CER ${v}\n\nStructure: MEDDEV 2.7/1 rev. 4 Appendix A9 logic, with MDCG 2020-13 CEAR cross-references (Mastering the CER, Chapter 18).\n\n`;
+ SK.forEach(([n,title,cear,prompt,flag])=>{let na="";if(flag==="eq"&&!eq)na="Not applicable: no equivalence claimed. State this explicitly, and that other devices' data are used only as SOTA context.";
+  if(flag==="inv"&&!inv)prompt+=" If the device has no clinical investigation, state so and justify (link to Section 4).";if(flag==="leg"&&leg)prompt+=" Legacy device: include MDD-era PMS data, the Art. 120 transition status and the sufficiency of legacy clinical data (MDCG 2020-6).";
+  if(flag==="sscp")prompt+=sscp?" SSCP required: check every figure and residual risk against the master text.":" SSCP not required for this device class.";
+  if(flag==="special"){const sp=[s54?"Art. 54 CECP applies — describe the expert panel interaction (CEAR I).":"Art. 54 CECP: not applicable (state why).",s10?"Art. 61(10) relied on — include the gate 0–4 justification (CEAR J).":"Art. 61(10): not relied on.",s2?"Art. 61(2) consultation used — summarise the panel's views and how they were addressed (CEAR K).":"Art. 61(2) consultation: not used."];prompt=sp.join(" ")}
+  t+=`## ${n==="Annexes"?"Annexes":n+". "+title}\n\n_Assessed in CEAR Section ${cear}._\n\n${na||prompt}\n\n`});
+ t+="---\nSign-off: evaluators' signatures and dates; approval; version history; date of next scheduled update.\n";skText=t;$("#skOut").style.display="block";$("#skOut").textContent=t}
+$("#skRun").addEventListener("click",skeleton);$("#skDl").addEventListener("click",()=>{if(!skText)skeleton();download("T13_CER_skeleton.md",skText)});
+$("#skEx").addEventListener("click",()=>{$("#skDev").value="Vigella Hydrogel Wound Dressing (sheet 5×5, 10×10 cm; gel 15 g)";$("#skMan").value="Meridian WoundTech GmbH";$("#skCls").value="Class IIa, Annex VIII Rule 4";$("#skVer").value="v1.0, June 2026";["#skEq","#skInv","#skLeg","#sk54","#sk6110","#sk612","#skSscp"].forEach(s=>$(s).checked=false);skeleton()});
+
+/* ---------- 15. CLAIMS MATRIX ---------- */
+const mxG=Grid("mxGrid",[{k:"claim",label:"Claim",w:150},{k:"rung",label:"Rung",type:"sel",opts:["Technical performance","Clinical performance","Clinical benefit","Clinical benefit (comparative)","Safety"]},{k:"crit",label:"CEP criterion (Ch 6)",type:"area",w:180},{k:"ev",label:"Evidence and weight",type:"area",w:180},{k:"res",label:"Result",type:"area",w:160},
+ {k:"out",label:"Outcome",type:"sel",opts:["Supported","Supported with qualification","Not supported — not made","Restricted","Deferred"]},{k:"why",label:"Reason",type:"area",w:140},{k:"word",label:"Final wording (master text)",type:"area",w:220},{k:"pmcf",label:"PMCF objective",w:120}],{file:"T11_claims_evidence_matrix",start:2});
+$("#mxEx").addEventListener("click",()=>{mxG.set([{claim:"A-C1 Moist environment",rung:"Clinical performance",crit:"Bench spec met; “moist” at ≥ 80 % of changes",ev:"Bench (pivotal, technical); case series (supportive, limited)",res:"Bench met; 86 % of 212 changes",out:"Supported",why:"Criterion met at both rungs claimed",word:"Maintains a moist wound environment"},
+ {claim:"A-C2 Autolytic debridement",rung:"Clinical performance",crit:"Necrotic area reduced in a majority of eligible wounds",ev:"Case series (supportive, limited); hydrogel literature (contextual)",res:"9/14 eligible wounds (64 %; 95 % CI 35 to 87 %)",out:"Supported with qualification",why:"Small n; CI crosses 50 %",word:"May support autolytic debridement of dry necrotic tissue in partial-thickness wounds",pmcf:"Yes"},
+ {claim:"A-C3 Low-pain removal",rung:"Clinical benefit",crit:"Class literature lower pain vs gauze (≥ 2 adequate studies) AND device median ≤ 3/10",ev:"SOTA comparative studies (contextual); case series (supportive, limited)",res:"Consistent direction in class literature; device median 2/10 (IQR 1–3)",out:"Supported with qualification",why:"Device data from professional users only",word:"Designed for atraumatic, low-pain removal; in clinical use by healthcare professionals, median pain at removal was 2 of 10",pmcf:"P-2 lay caregivers"},
+ {claim:"A-C4 Faster re-epithelialisation vs gauze",rung:"Clinical benefit (comparative)",crit:"Device-specific comparative data",ev:"None device-specific; class synthesis, low certainty",res:"No device data",out:"Not supported — not made",why:"No device-specific comparative data",word:"Supports a moist environment conducive to re-epithelialisation",pmcf:"Comparative PMCF study"},
+ {claim:"A-C5 Well tolerated",rung:"Safety",crit:"Device rate (95 % upper CI) within SOTA range",ev:"Case series (0/27); complaints 18 per 100,000 episodes (reporting rate)",res:"Inconclusive (upper bound 12.8 %)",out:"Supported with qualification",why:"Zero events, wide upper bound",word:"No hypersensitivity reactions observed in clinical data; uncommon reactions cannot be excluded",pmcf:"Yes"}]);$("#mxOut").innerHTML=""});
+$("#mxCheck").addEventListener("click",()=>{const p=[];mxG.rows.filter(r=>r.claim).forEach(r=>{const id=esc(r.claim.split(" ")[0]);if(!r.crit.trim())p.push(`${id}: no CEP criterion — the outcome cannot be judged without a pre-specified criterion.`);if(!r.out)p.push(`${id}: no outcome.`);if(r.out&&!r.word.trim())p.push(`${id}: no final wording — the master text is the point of the matrix.`);
+ if(r.out==="Supported"&&!/pivotal/i.test(r.ev))p.push(`${id}: “Supported” without a pivotal source listed — check against the appraisal weights (Ch 11).`);if(/comparative/i.test(r.rung)&&r.out&&r.out.startsWith("Supported")&&!/compar|vs|versus|RCT/i.test(r.ev))p.push(`${id}: comparative claim supported without comparative evidence listed.`);
+ if(r.out==="Supported with qualification"&&!r.pmcf.trim())p.push(`${id}: qualified support usually needs a PMCF objective to close the gap.`);if(r.word&&/\b(safe|proven|best|superior)\b/i.test(r.word))p.push(`${id}: final wording contains a risk word (safe, proven, best, superior).`)});
+ $("#mxOut").innerHTML=p.length?box("caution","<ul style='margin:0'>"+p.map(x=>"<li>"+x+"</li>").join("")+"</ul>"):box("ok","Each claim has a criterion, an outcome and master-text wording.")});
+
+/* ---------- 16. ALIGNMENT ---------- */
+let AL={docs:["CER (master)","IFU","SSCP","Risk file","PMCF plan","Brochure"],rows:[]};const CODES=["","A","M","O","—"];
+function alRender(){let h="<table><tr><th>Topic</th>"+AL.docs.map((d,j)=>`<th><input value="${esc(d)}" data-doc="${j}" style="min-width:90px;font-weight:600"></th>`).join("")+"<th>Correction / owner / date</th><th></th></tr>";
+ AL.rows.forEach((r,i)=>{h+=`<tr><td><textarea data-t="${i}" style="min-width:200px">${esc(r.t)}</textarea></td>`+AL.docs.map((_,j)=>{const v=r.c[j]||"";return`<td><select data-c="${i},${j}" class="${v==="A"?"cG":v==="M"?"cR":v==="O"?"cA":""}">${CODES.map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select></td>`}).join("")+`<td><textarea data-fix="${i}" style="min-width:200px">${esc(r.fix||"")}</textarea></td><td><button class="btn x" data-adel="${i}" aria-label="Delete topic">✕</button></td></tr>`});
+ $("#alGrid").innerHTML=h+"</table>";$$("#alGrid [data-doc]").forEach(e=>e.addEventListener("input",()=>{AL.docs[+e.dataset.doc]=e.value}));$$("#alGrid [data-t]").forEach(e=>e.addEventListener("input",()=>{AL.rows[+e.dataset.t].t=e.value}));
+ $$("#alGrid [data-fix]").forEach(e=>e.addEventListener("input",()=>{AL.rows[+e.dataset.fix].fix=e.value}));$$("#alGrid [data-c]").forEach(e=>e.addEventListener("change",()=>{const [i,j]=e.dataset.c.split(",").map(Number);AL.rows[i].c[j]=e.value;alRender()}));
+ $$("#alGrid [data-adel]").forEach(e=>e.addEventListener("click",()=>{AL.rows.splice(+e.dataset.adel,1);alRender()}));alSum()}
+function alSum(){let app=0,bad=0,blank=0;const acts=[];AL.rows.forEach(r=>AL.docs.forEach((d,j)=>{const v=r.c[j]||"";if(!v)blank++;else if(v!=="—"){app++;if(v==="M"||v==="O"){bad++;acts.push(`${r.t||"Topic"} — ${d}: ${v==="M"?"misaligned":"omitted"}`)}}}));
+ $("#alOut").innerHTML=`<div class="kpi"><div><b>${bad} of ${app}</b><span>applicable cells need correction</span></div><div><b>${blank}</b><span>cells not yet marked</span></div></div>`+(acts.length?box("caution","<b>Corrections needed before submission</b> (each with an owner and date):<ul>"+acts.map(a=>"<li>"+esc(a)+"</li>").join("")+"</ul>"):app?box("ok","All applicable cells aligned."):"")}
+$("#alAddRow").addEventListener("click",()=>{AL.rows.push({t:"",c:[],fix:""});alRender()});$("#alAddCol").addEventListener("click",()=>{AL.docs.push("New document");alRender()});
+$("#alEx").addEventListener("click",()=>{AL={docs:["CER (master)","IFU","SSCP","Risk file","PMCF plan","Sales brochure"],rows:[
+ {t:"C-C2 Survivorship (predecessor-derived)",c:["A","A","M","—","A","M"],fix:"Reword SSCP: predecessor-derived 10-year figure with limits; withdraw brochure."},{t:"C-C3 Pain relief and function",c:["A","A","A","—","—","A"],fix:""},
+ {t:"C-C5 Younger, high-demand (restricted)",c:["A","A","A","—","—","M"],fix:"Remove “Built for active lives” and runner image (Art. 7(a), (d)); brochure withdrawn."},{t:"Early periprosthetic fracture risk",c:["A","O","O","M","A","—"],fix:"Update RMF probability and B–R; add IFU warning; add to SSCP residual risks."},
+ {t:"Reduced bone quality precaution",c:["A","O","—","A","—","—"],fix:"Add Dorr precaution to IFU (Dorr C contraindicated)."},{t:"Training requirement (new centres)",c:["A","A","O","A","—","—"],fix:"Add to SSCP user profile and training section."}]};alRender()});
+$("#alCsv").addEventListener("click",()=>download("T14_alignment_matrix.csv",toCSV(["Topic",...AL.docs,"Correction / owner / date"],AL.rows.map(r=>[r.t,...AL.docs.map((_,j)=>r.c[j]||""),r.fix||""])),"text/csv"));
+AL.rows=[{t:"",c:[],fix:""},{t:"",c:[],fix:""}];alRender();
+function nums(s){return[...String(s).matchAll(/\d+(?:[.,]\d+)*(?:\s?%)?/g)].map(m=>m[0].replace(/\s/g,"").replace(/,(?=\d{3}\b)/g,""))}
+$("#ncRun").addEventListener("click",()=>{const A=new Set(nums($("#ncA").value)),Bn=nums($("#ncB").value);const miss=[...new Set(Bn.filter(x=>!A.has(x)))];
+ $("#ncOut").innerHTML=!Bn.length?box("note","No numbers found in the other document."):miss.length?box("caution","Numbers in the document that do not appear in the master text: <b>"+miss.map(esc).join(", ")+"</b>. Check each one against the CER and the conclusions ledger."):box("ok","Every number in the document also appears in the master text.")});
+$("#ncEx").addEventListener("click",()=>{$("#ncA").value="Early periprosthetic femoral fracture within 1 year: 0.90 % (95 % CI 0.59 to 1.31), 26 of 2,900 stems. Survivorship figures are derived from the predecessor Corvesta Classic.";$("#ncB").value="Corvesta-H shows 97 % survivorship at 10 years. Periprosthetic fracture occurred in 0.5 % of patients.";$("#ncRun").click()});
+
+/* ---------- 17. NB READINESS ---------- */
+const NB=[["Plan and scope","CEP exists, is dated before the search, and contains every Annex XIV Part A §1(a) element",6],["Plan and scope","Each clinical benefit has an outcome parameter and an acceptance criterion with pre-specified decisions",6],["Plan and scope","Claims register lists every claim in IFU, label, SSCP and promotion, with exact wording",2],["Plan and scope","Level of clinical evidence is stated and justified for the device's risk (Art. 61(1))",4],["Plan and scope","Evaluators' competence and declarations of interest are documented; no one appraises their own data",5],
+ ["Evidence","SOTA defines alternatives and benchmarks from appraised sources, set before device data are appraised",7],["Evidence","Sufficiency is judged claim by claim, with written rationale for each rating",8],["Evidence","Zero-event results are reported with confidence intervals, not as proof of safety",8],["Evidence","Every population and user group in the intended purpose is covered by evidence or narrowed",8],["Evidence","Search strings, dates and result counts are logged line by line and reproducible",9],["Evidence","Device-specific and safety/vigilance searches were run, and empty results recorded",9],
+ ["Evidence","Two independent screeners; conflicts resolved and recorded; excluded full texts listed with reasons",10],["Evidence","Duplicate cohorts identified and linked",10],["Evidence","Each source has domain-based quality and relevance ratings and a contribution weight per claim",11],["Evidence","Equivalence (if claimed) is shown characteristic by characteristic, for one device, with access evidence",12],["Evidence","For Class III/implantable reliance on another manufacturer's device: a contract for full, ongoing access exists",12],
+ ["Analysis","Synthesis grouped by claim and outcome family; pooling only where the four conditions are met",13],["Analysis","Unfavourable and contradictory data are reported and discussed",13],["Analysis","Safety rates use exposure denominators, with exact confidence intervals; complaint rates labelled as reporting rates",14],["Analysis","Technical, clinical performance and clinical benefit claims are kept on their own rungs",15],
+ ["Analysis","Benefit–risk determination has all five elements, sizes and certainties, conditions and revisit triggers",16],["Analysis","Article 61(10) (if relied on) is justified gate by gate",17],["Writing","CER follows a structure mapped to the CEAR, with an evidence trail from each sentence to its source location",18],["Writing","Executive summary states conclusions per claim in master-text wording",18],["Writing","CER is signed, dated and versioned; next update date and earlier-update triggers stated",18],
+ ["Writing","Conclusions are given per GSPR and per claim",19],["Writing","IFU, SSCP, risk file, PMCF plan and promotional material checked against the master text (alignment matrix)",19],["Writing","PMCF plan addresses every gap the CER identifies",19],["Writing","Legacy wording re-checked at this update",19]];
+$("#nbList").innerHTML=(()=>{let g="",h="";NB.forEach(([grp,t,ch],i)=>{if(grp!==g){h+=`<h4>${grp}</h4>`;g=grp}h+=`<label><input type="checkbox" id="nb${i}"> <span>${t} <span class="ref">Ch ${ch}</span></span></label>`});return h})();
+function nbScore(){const done=NB.filter((_,i)=>$("#nb"+i).checked).length;$("#nbScore").innerHTML=`<div class="kpi"><div><b>${done} / ${NB.length}</b><span>ready to show an assessor</span></div><div><b>${NB.length-done}</b><span>open items</span></div></div>`}
+NB.forEach((_,i)=>$("#nb"+i).addEventListener("change",nbScore));nbScore();
+$("#nbDl").addEventListener("click",()=>download("NB_readiness_open_items.md","# Notified Body readiness — open items\n\n"+NB.filter((_,i)=>!$("#nb"+i).checked).map(([g,t,c])=>`- [ ] ${t} (${g}; see Chapter ${c})`).join("\n")+"\n"));
+
+/* ---------- TEMPLATES ---------- */
+const TPL=[["T01","Device profile and claims register","2","claims",["Claim ID","Claim wording","Type","Where it appears","Evidence expectation","Status"]],["T01b","Technical-file crosswalk","3",null,["Claim ID","GSPR(s)","CER section","Risk management file reference","IFU section","Label","SSCP section","PMS / PMCF reference","Evidence IDs"]],
+ ["T02","Clinical evaluation plan and CEP review checklist","6","cep",null],["T03","SOTA narrative and comparator matrix","7",null,["Alternative (device or therapy)","Indication and population","Benefit outcome and benchmark","Safety outcome and benchmark","Source ID and type","Certainty","Notes for acceptance criteria"]],
+ ["T04","Evidence sufficiency and gap assessment form","8","suff",["Claim","Relevance (G/A/R)","Quality (G/A/R)","Quantity / precision (G/A/R)","Duration (G/A/R)","Consistency / currency (G/A/R)","Overall judgment","Rationale","Gap ID"]],["T05","Literature search protocol and search log","9","search",["Line","Search","Results","Note"]],
+ ["T06","Screening tracker","10","prisma",null],["T07","Evidence extraction sheet and PRISMA flow","10","prisma",null],["T08","Appraisal table and evidence limitations register","11","appraise",["Source","Role","Claim","Q1","Q2","Q3","Q4","Q5","Q6","Q7","Overall quality","R1","R2","R3","R4","R5","Overall relevance","Weight","Limitations that travel with the source"]],
+ ["T09","Equivalence matrix and access evidence checklist","12","equiv",["Domain","Characteristic","Device","Candidate","Difference and mechanism","Evidence of no clinically significant difference","Data needed to compare","Source and access level","Verifiable?","Gap and mitigation","Result"]],["T10","Synthesis tables and conclusions ledger","13","synth",["Claim / outcome","Outcome family and definition","Contributing sources","Synthesis method","Result","Certainty","Conclusion wording","Limitations","CEP criterion met?"]],
+ ["T11","Claims-to-evidence matrix","15","matrix",["Claim","Rung","CEP criterion","Evidence and weight","Result","Outcome","Reason","Final wording (master text)","PMCF objective"]],["T12","Article 61(10) justification worksheet","17","art6110",null],["T13","Annotated CER template with CEAR map","18","skeleton",null],["T14","Cross-document alignment matrix","19","align",["Topic","CER (master)","IFU","SSCP","Risk file","PMCF plan","Promotional material","Correction / owner / date"]]];
+$("#tplTable").innerHTML="<tr><th>Template</th><th>Name</th><th>Ch</th><th>Download</th><th>Tool</th></tr>"+TPL.map(([id,n,ch,tool,cols],i)=>`<tr><td><b>${id}</b></td><td>${n}</td><td>${ch}</td><td><button class="btn alt sm" data-tpl="${i}">${cols?"Blank CSV":"Markdown"}</button></td><td>${tool?`<a href="#${tool}">${NAMES[tool]}</a>`:"—"}</td></tr>`).join("");
+$$("[data-tpl]").forEach(b=>b.addEventListener("click",()=>{const [id,n,,tool,cols]=TPL[+b.dataset.tpl];if(cols)return download(`${id}_${n.replace(/[^A-Za-z0-9]+/g,"_")}.csv`,toCSV(cols,[]),"text/csv");
+ if(id==="T02")return download("T02_CEP_template.md","# Clinical Evaluation Plan\n\n"+CEPF.map(([,l],i)=>`## ${i+1}. ${l}\n\n_To be completed._\n`).join("\n")+"\n# CEP review checklist\n\n"+CEPCHK.map(c=>"- [ ] "+c).join("\n")+"\n");
+ if(id==="T06")return $("#trkDl").click();if(id==="T07")return $("#extDl").click();if(id==="T12")return $("#g10Md").click();if(id==="T13"){skeleton();return download("T13_CER_skeleton.md",skText)}}));
+
+/* ---------- save / open ---------- */
+function note(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");t.style.cssText="position:fixed;right:18px;bottom:18px;background:#1F3864;color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;z-index:99";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3500)}
+function collect(){const st={v:1,saved:new Date().toISOString(),grids:{},fields:{},checks:{},align:AL};Object.entries(GRIDS).forEach(([k,g])=>st.grids[k]=g.rows);
+ $$("main input:not([type=checkbox]):not([type=file]), main select, main textarea").forEach(e=>{if(e.id&&!e.closest(".tbl"))st.fields[e.id]=e.value});$$("main input[type=checkbox]").forEach(e=>{if(e.id)st.checks[e.id]=e.checked});return st}
+$("#saveWork").addEventListener("click",()=>download("mastering-the-cer-workbench-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(collect(),null,1),"application/json"));
+$("#openWork").addEventListener("click",()=>$("#openFile").click());
+$("#openFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const st=JSON.parse(rd.result);Object.entries(st.grids||{}).forEach(([k,rows])=>GRIDS[k]&&GRIDS[k].set(rows));
+ Object.entries(st.fields||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});Object.entries(st.checks||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.checked=v});if(st.align)AL=st.align;alRender();
+ cepMeter();pathway();prisma();kappa();propCalc();rateCalc();cmpCalc();repCalc();ppvCalc();poolVerdict();nbScore();colourSuff();apSummary();note("Saved work opened.")}catch(err){note("This file could not be read as saved workbench data.")}};rd.readAsText(f);e.target.value=""});
+
+/* ---------- start ---------- */
+const h0=location.hash.slice(1);if(h0&&document.getElementById(h0))show(h0);
+</script>
+</body>
+</html>
