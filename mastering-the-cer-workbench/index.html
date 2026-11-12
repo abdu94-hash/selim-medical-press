@@ -99,7 +99,7 @@ footer{font-size:12.5px;color:var(--grey);padding:18px 30px;border-top:1px solid
   <div class="grp">Start here</div>
   <button data-s="home" class="on">Overview</button>
   <button data-s="chapters">Chapter map</button>
-  <button data-s="templates">Templates T01–T14</button>
+  <button data-s="templates">Templates</button>
   <div class="grp">Planning · Ch 1–8</div>
   <button data-s="claims">Claims register <small>T01</small></button>
   <button data-s="pathway">Article 61 pathway checker</button>
@@ -151,7 +151,7 @@ footer{font-size:12.5px;color:var(--grey);padding:18px 30px;border-top:1px solid
   <h2>Chapter map</h2>
   <div class="ch">Where each chapter's "Try it" note leads</div>
   <div class="card"><div class="tbl"><table class="chmap" id="chmap"></table></div>
-  <p class="note">Parts IV and V (Chapters 20–32: continuous evidence, special device pathways, Notified Body readiness and the full worked CERs) will add tools here as they are published.</p></div>
+  <p class="note">The book has 19 chapters in three parts. Chapters without a dedicated tool are covered by the templates and the Notified Body readiness self-check.</p></div>
 </section>
 
 <!-- ================= TEMPLATES ================= -->
@@ -178,7 +178,7 @@ footer{font-size:12.5px;color:var(--grey);padding:18px 30px;border-top:1px solid
 <!-- ================= PATHWAY ================= -->
 <section id="pathway">
   <h2>Article 61 pathway checker</h2>
-  <div class="ch">Chapters 1, 4 and 17 (Chapter 20 in Part IV develops the investigation decision)</div>
+  <div class="ch">Chapters 1, 4 and 17</div>
   <p class="lede">Answer the questions about your device. The checker shows whether the Article 61(4) presumption of clinical investigation applies, which exemption routes are open, whether the Article 54 consultation procedure (CECP) applies, and whether Article 61(10) is worth exploring. It is a teaching aid: the notified body decides.</p>
   <div class="card">
     <div class="bar">Load example: <button class="btn alt sm" data-pex="A">Vigella</button> <button class="btn alt sm" data-pex="B">NX-300</button> <button class="btn alt sm" data-pex="C">Corvesta-H</button> <button class="btn alt sm" data-pex="D">RadNexa</button> <button class="btn alt sm" data-pex="W">WoundScale</button></div>
@@ -528,7 +528,7 @@ footer{font-size:12.5px;color:var(--grey);padding:18px 30px;border-top:1px solid
     <p><b>Regulatory references</b> are to Regulation (EU) 2017/745 and MDCG guidance current at 12 November 2026. Check for later amendments and guidance before relying on any statement. "Book method" items are the author's proposals, not legal requirements.</p>
     <p><b>Not regulatory advice.</b> The workbench is for education and for structuring your own work. Decisions about pathways, equivalence, sufficiency and benefit–risk remain the manufacturer's, and are assessed by the notified body.</p>
     <p><b>Case devices.</b> Vigella, Infusa NX-300, Corvesta-H, RadNexa and WoundScale, their manufacturers, and all data marked [SYN] are fictional. The Vigella PubMed search counts are the real results reported in Chapter 9.</p>
-    <p class="note">© 2026 Hafez Selim · Selim Medical Press · Version 1.0, 12 November 2026.</p>
+    <p class="note">© 2026 Hafez Selim · Selim Medical Press · Version 1.1, 12 November 2026 (first edition of the book).</p>
   </div>
 </section>
 
@@ -915,7 +915,7 @@ $("#brRun").addEventListener("click",()=>{const p=[];const ben=benG.rows.filter(
  $("#brDl").addEventListener("click",()=>download("benefit_risk_determination.txt",txt))});
 
 /* ---------- 13. 61(10) ---------- */
-const G10=[["0","Art. 61(4)","Is the device implantable or Class III? If yes, do the Art. 61(4) exemptions apply?","Classification; Chapter 20 analysis","Answer “Pass” if the device is neither Class III nor implantable, or if an Art. 61(4) exemption has been established."],
+const G10=[["0","Art. 61(4)","Is the device implantable or Class III? If yes, do the Art. 61(4) exemptions apply?","Classification; Art. 61(4)–(6) analysis (Chapter 4)","Answer “Pass” if the device is neither Class III nor implantable, or if an Art. 61(4) exemption has been established."],
  ["1","Risk management","Are all clinically relevant hazards identified, controlled and verified by nonclinical means, with no residual risk whose clinical consequence or probability can only be known from use in humans?","Risk management file; hazard list; verification reports",""],
  ["2","Interaction with the body","Is contact minimal (nature, duration, site, invasiveness), with no energy or substance exchange and no physiological effect?","Device description; ISO 10993-1 biocompatibility evaluation",""],
  ["3","Intended clinical performance","Can the intended performance be fully characterised on the bench or in simulation, without patient-dependent variability?","Performance specifications; test methods; standards",""],
@@ -1001,14 +1001,15 @@ NB.forEach((_,i)=>$("#nb"+i).addEventListener("change",nbScore));nbScore();
 $("#nbDl").addEventListener("click",()=>download("NB_readiness_open_items.md","# Notified Body readiness — open items\n\n"+NB.filter((_,i)=>!$("#nb"+i).checked).map(([g,t,c])=>`- [ ] ${t} (${g}; see Chapter ${c})`).join("\n")+"\n"));
 
 /* ---------- TEMPLATES ---------- */
-const TPL=[["T01","Device profile and claims register","2","claims",["Claim ID","Claim wording","Type","Where it appears","Evidence expectation","Status"]],["T01b","Technical-file crosswalk","3",null,["Claim ID","GSPR(s)","CER section","Risk management file reference","IFU section","Label","SSCP section","PMS / PMCF reference","Evidence IDs"]],
+const TPL=[["T-CH01","Clinical evaluation obligation map","1",null,["Legal requirement (pinpoint)","Evidence output that satisfies it","Accountable function","Status / gap"]],["T01","Device profile and claims register","2","claims",["Claim ID","Claim wording","Type","Where it appears","Evidence expectation","Status"]],["T01b","Technical-file crosswalk","3",null,["Claim ID","GSPR(s)","CER section","Risk management file reference","IFU section","Label","SSCP section","PMS / PMCF reference","Evidence IDs"]],
  ["T02","Clinical evaluation plan and CEP review checklist","6","cep",null],["T03","SOTA narrative and comparator matrix","7",null,["Alternative (device or therapy)","Indication and population","Benefit outcome and benchmark","Safety outcome and benchmark","Source ID and type","Certainty","Notes for acceptance criteria"]],
  ["T04","Evidence sufficiency and gap assessment form","8","suff",["Claim","Relevance (G/A/R)","Quality (G/A/R)","Quantity / precision (G/A/R)","Duration (G/A/R)","Consistency / currency (G/A/R)","Overall judgment","Rationale","Gap ID"]],["T05","Literature search protocol and search log","9","search",["Line","Search","Results","Note"]],
+ ["T-CH05a","CER project charter","5",null,null,"# CER project charter\n\n| Section | Entry |\n|---|---|\n| Scope | |\n| Regulatory basis | |\n| Deliverables | |\n| Team and competences | |\n| Conflicts and management | |\n| Milestones | |\n| Approval authorities | |\n| Update triggers | |\n| Risks to the project | |\n"],["T-CH05b","RACI and evidence-owner matrix","5",null,["Activity","Clinical lead","Information specialist","Biostatistician","Medical writer","Technical / data owner","PRRC / RA","Approver"]],["T-CH05c","Evaluator declaration","5",null,null,"# Evaluator declaration\n\n| Section | Content |\n|---|---|\n| Identity and role | Name, qualifications, role in this clinical evaluation, sections authored or reviewed |\n| Competence statement | Domains covered, with reference to the attached CV |\n| Employment and contracts | Employee, contractor or consultant; contract scope; whether payment depends on the outcome (it must not) |\n| Financial interests | Equity, options, royalties, bonuses linked to the device or the manufacturer |\n| Development involvement | Whether you designed, developed, tested or trained any part of the device |\n| Research relationships | Authorship of included studies; investigator roles; research funding from the manufacturer or its competitors |\n| Other relationships | Advisory boards, speaker fees, family relationships |\n| Management measures | How any declared conflict is managed |\n\nSigned: ____________________   Date: __________\n"],
  ["T06","Screening tracker","10","prisma",null],["T07","Evidence extraction sheet and PRISMA flow","10","prisma",null],["T08","Appraisal table and evidence limitations register","11","appraise",["Source","Role","Claim","Q1","Q2","Q3","Q4","Q5","Q6","Q7","Overall quality","R1","R2","R3","R4","R5","Overall relevance","Weight","Limitations that travel with the source"]],
  ["T09","Equivalence matrix and access evidence checklist","12","equiv",["Domain","Characteristic","Device","Candidate","Difference and mechanism","Evidence of no clinically significant difference","Data needed to compare","Source and access level","Verifiable?","Gap and mitigation","Result"]],["T10","Synthesis tables and conclusions ledger","13","synth",["Claim / outcome","Outcome family and definition","Contributing sources","Synthesis method","Result","Certainty","Conclusion wording","Limitations","CEP criterion met?"]],
  ["T11","Claims-to-evidence matrix","15","matrix",["Claim","Rung","CEP criterion","Evidence and weight","Result","Outcome","Reason","Final wording (master text)","PMCF objective"]],["T12","Article 61(10) justification worksheet","17","art6110",null],["T13","Annotated CER template with CEAR map","18","skeleton",null],["T14","Cross-document alignment matrix","19","align",["Topic","CER (master)","IFU","SSCP","Risk file","PMCF plan","Promotional material","Correction / owner / date"]]];
 $("#tplTable").innerHTML="<tr><th>Template</th><th>Name</th><th>Ch</th><th>Download</th><th>Tool</th></tr>"+TPL.map(([id,n,ch,tool,cols],i)=>`<tr><td><b>${id}</b></td><td>${n}</td><td>${ch}</td><td><button class="btn alt sm" data-tpl="${i}">${cols?"Blank CSV":"Markdown"}</button></td><td>${tool?`<a href="#${tool}">${NAMES[tool]}</a>`:"—"}</td></tr>`).join("");
-$$("[data-tpl]").forEach(b=>b.addEventListener("click",()=>{const [id,n,,tool,cols]=TPL[+b.dataset.tpl];if(cols)return download(`${id}_${n.replace(/[^A-Za-z0-9]+/g,"_")}.csv`,toCSV(cols,[]),"text/csv");
+$$("[data-tpl]").forEach(b=>b.addEventListener("click",()=>{const [id,n,,tool,cols,md]=TPL[+b.dataset.tpl];if(md)return download(`${id}_${n.replace(/[^A-Za-z0-9]+/g,"_")}.md`,md);if(cols)return download(`${id}_${n.replace(/[^A-Za-z0-9]+/g,"_")}.csv`,toCSV(cols,[]),"text/csv");
  if(id==="T02")return download("T02_CEP_template.md","# Clinical Evaluation Plan\n\n"+CEPF.map(([,l],i)=>`## ${i+1}. ${l}\n\n_To be completed._\n`).join("\n")+"\n# CEP review checklist\n\n"+CEPCHK.map(c=>"- [ ] "+c).join("\n")+"\n");
  if(id==="T06")return $("#trkDl").click();if(id==="T07")return $("#extDl").click();if(id==="T12")return $("#g10Md").click();if(id==="T13"){skeleton();return download("T13_CER_skeleton.md",skText)}}));
 

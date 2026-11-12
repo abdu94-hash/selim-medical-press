@@ -11,7 +11,7 @@ A single offline HTML page. All calculations run in the browser; nothing is uplo
 - **Literature lab (Ch 9–12):** search protocol and log (T05), PRISMA flow and Cohen's kappa (T06–T07), appraisal and weighting (T08), equivalence checker (T09)
 - **Analysis (Ch 13–17):** proportions, zero events, exposure-time rates and ratios with exact confidence intervals; PPV/NPV; pooling check, meta-analysis and conclusions ledger (T10); benefit–risk worksheet; Article 61(10) worksheet (T12)
 - **Writing (Ch 18–19):** CER skeleton with CEAR cross-references (T13), claims-to-evidence matrix (T11), cross-document alignment matrix (T14), Notified Body readiness self-check
-- Blank templates T01–T14 (CSV or Markdown)
+- Blank templates T-CH01, T-CH05a–c and T01–T14 (CSV or Markdown)
 
 ## Hosting
 Served from the `mastering-the-cer-workbench/` folder of the Selim Medical Press site repository (GitHub Pages, `main` / root).
