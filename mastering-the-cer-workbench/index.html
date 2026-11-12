@@ -758,7 +758,7 @@ function prisma(){const ident=dbG.rows.reduce((a,r)=>a+(num(r.n)||0),0);const du
  const srcLines=dbG.rows.filter(r=>r.src||r.n).map(r=>`${r.src||"Source"}: ${int(num(r.n))}`);const exLines=exG.rows.filter(r=>r.reason||r.n).map(r=>`${r.reason||"Reason"}: ${int(num(r.n))}`);
  const h1=Math.max(90,32+17*(srcLines.length+1));const exH=Math.max(70,32+17*(exLines.length+1));const yInc=Math.max(yy[4],yy[3]+exH+30);
  const roles=$("#prRoles").value;const st=num($("#prStudies").value);
- let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${yInc+130}" viewBox="0 0 ${W} ${yInc+130}"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1F3864"/></marker></defs>`;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:${W}px;height:auto" viewBox="0 0 ${W} ${yInc+130}"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1F3864"/></marker></defs>`;
  s+=B(x1,yy[0],h1,["Records identified: "+int(ident),...srcLines],"#EAF1F9")+B(x2,yy[0],60,["Duplicates removed: "+int(dup)],"#fff");
  const y2=yy[0]+h1+30;s+=B(x1,y2,60,["Records screened: "+int(scr)],"#fff")+B(x2,y2,60,["Excluded at title/abstract: "+int(ex1)],"#fff");
  const y3=y2+90;s+=B(x1,y3,60,["Reports sought for retrieval: "+int(sought)],"#fff")+B(x2,y3,60,["Not retrieved: "+int(nr)],"#fff");
@@ -767,7 +767,7 @@ function prisma(){const ident=dbG.rows.reduce((a,r)=>a+(num(r.n)||0),0);const du
  s+=B(x1,y5,32+17*incLines.length,incLines,"#EAF1F9");if(other)s+=B(x2,y5,60,["Other sources: "+int(other),$("#prOtherTxt").value||""],"#fff");
  const arrow=(xa,ya,xb,yb)=>`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke="#1F3864" stroke-width="1.5" marker-end="url(#ar)"/>`;const cx=x1+bw/2;
  s+=arrow(cx,yy[0]+h1,cx,y2)+arrow(cx,y2+60,cx,y3)+arrow(cx,y3+60,cx,y4)+arrow(cx,y4+60,cx,y5)+arrow(x1+bw,yy[0]+30,x2,yy[0]+30)+arrow(x1+bw,y2+30,x2,y2+30)+arrow(x1+bw,y3+30,x2,y3+30)+arrow(x1+bw,y4+30,x2,y4+30);if(other)s+=arrow(x2,y5+30,x1+bw,y5+30);
- s+="</svg>";prismaSVG=s;$("#prSvg").innerHTML=s}
+ s+="</svg>";prismaSVG=s.replace('width="100%" style="max-width:'+W+'px;height:auto"','width="'+W+'" height="'+(yInc+130)+'"');$("#prSvg").innerHTML=s}
 $("#prEx").addEventListener("click",()=>{dbG.set([{src:"PubMed",n:"422",note:"real result, Ch 9"},{src:"Embase",n:"512",note:"[SYN]"},{src:"Cochrane Library",n:"148",note:"[SYN]"},{src:"Trial registries",n:"37",note:"[SYN]"}]);
  $("#prDup").value=389;$("#prEx1").value=612;$("#prNR").value=3;$("#prIncRep").value=44;$("#prOther").value=1;$("#prOtherTxt").value="Manufacturer case series, n = 27";$("#prStudies").value=39;$("#prRoles").value="SOTA 38 studies (44 reports) · DEVICE 1 study";
  exG.set([{reason:"Wrong population",n:"24"},{reason:"Wrong intervention or device",n:"9"},{reason:"Wrong outcome",n:"14"},{reason:"Wrong study design",n:"11"},{reason:"Duplicate cohort (linked)",n:"8"},{reason:"Insufficient data",n:"5"}]);prisma()});
@@ -864,7 +864,7 @@ function ppvCalc(){const se=num($("#se").value)/100,sp=num($("#sp").value)/100;c
  let h='<div class="tbl"><table><tr><th>Prevalence</th><th>PPV</th><th>NPV</th><th>Per 1,000 studies: true flags</th><th>false flags</th><th>missed</th></tr>'+prevs.map(p=>{const r=row(p);return`<tr><td>${pct(p,1)}</td><td><b>${pct(r[1],0)}</b></td><td>${pct(r[2],1)}</td><td>${fmt(r[3],0)}</td><td>${fmt(r[4],0)}</td><td>${fmt(r[5],0)}</td></tr>`}).join("")+"</table></div>";
  const p0=prevs[0];if(p0){const r=row(p0);h+=box("note",`At ${pct(p0,0)} prevalence, about ${fmt(r[4]/Math.max(r[3],1e-9),0)} false flags occur for every true one. A claim stated only as sensitivity ${pct(se,0)} / specificity ${pct(sp,0)} does not tell the user this. Report PPV for the intended setting, and treat clinical benefit (e.g. faster review) as a separate claim needing its own evidence (Chapter 15).`)}
  $("#ppvOut").innerHTML=h;const W=640,H=260,L=50,B=40,pts=[];for(let i=1;i<=100;i++){const p=i/200;pts.push([p,row(p)[1]])}
- const X=p=>L+(p/0.5)*(W-L-20),Y=v=>H-B-v*(H-B-20);let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" role="img" aria-label="PPV against prevalence"><rect width="100%" height="100%" fill="#fff"/>`;
+ const X=p=>L+(p/0.5)*(W-L-20),Y=v=>H-B-v*(H-B-20);let s=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:${W}px;height:auto" viewBox="0 0 ${W} ${H}" role="img" aria-label="PPV against prevalence"><rect width="100%" height="100%" fill="#fff"/>`;
  for(let v=0;v<=1;v+=0.25)s+=`<line x1="${L}" x2="${W-20}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6EBF1"/><text x="${L-8}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5B6673">${v*100}%</text>`;
  for(let p=0;p<=0.5;p+=0.1)s+=`<text x="${X(p)}" y="${H-B+16}" font-size="11" text-anchor="middle" fill="#5B6673">${Math.round(p*100)}%</text>`;
  s+=`<text x="${(W+L)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="#1B2430">Prevalence in the setting of use</text><text x="14" y="${(H-B)/2}" font-size="12" fill="#1B2430" transform="rotate(-90 14 ${(H-B)/2})" text-anchor="middle">PPV</text>`;
@@ -969,7 +969,7 @@ $("#mxCheck").addEventListener("click",()=>{const p=[];mxG.rows.filter(r=>r.clai
 
 /* ---------- 16. ALIGNMENT ---------- */
 let AL={docs:["CER (master)","IFU","SSCP","Risk file","PMCF plan","Brochure"],rows:[]};const CODES=["","A","M","O","—"];
-function alRender(){let h="<table><tr><th>Topic</th>"+AL.docs.map((d,j)=>`<th><input value="${esc(d)}" data-doc="${j}" style="min-width:90px;font-weight:600"></th>`).join("")+"<th>Correction / owner / date</th><th></th></tr>";
+function alRender(){let h="<table><tr><th>Topic</th>"+AL.docs.map((d,j)=>`<th><input value="${esc(d)}" data-doc="${j}" style="min-width:118px;font-weight:600"></th>`).join("")+"<th>Correction / owner / date</th><th></th></tr>";
  AL.rows.forEach((r,i)=>{h+=`<tr><td><textarea data-t="${i}" style="min-width:200px">${esc(r.t)}</textarea></td>`+AL.docs.map((_,j)=>{const v=r.c[j]||"";return`<td><select data-c="${i},${j}" class="${v==="A"?"cG":v==="M"?"cR":v==="O"?"cA":""}">${CODES.map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select></td>`}).join("")+`<td><textarea data-fix="${i}" style="min-width:200px">${esc(r.fix||"")}</textarea></td><td><button class="btn x" data-adel="${i}" aria-label="Delete topic">✕</button></td></tr>`});
  $("#alGrid").innerHTML=h+"</table>";$$("#alGrid [data-doc]").forEach(e=>e.addEventListener("input",()=>{AL.docs[+e.dataset.doc]=e.value}));$$("#alGrid [data-t]").forEach(e=>e.addEventListener("input",()=>{AL.rows[+e.dataset.t].t=e.value}));
  $$("#alGrid [data-fix]").forEach(e=>e.addEventListener("input",()=>{AL.rows[+e.dataset.fix].fix=e.value}));$$("#alGrid [data-c]").forEach(e=>e.addEventListener("change",()=>{const [i,j]=e.dataset.c.split(",").map(Number);AL.rows[i].c[j]=e.value;alRender()}));
