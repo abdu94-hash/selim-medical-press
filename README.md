@@ -1,6 +1,6 @@
 # Selim Medical Press website
 
-A single-page static site for the Selim Medical Press catalog: books, MTTI courses, free companion tools, consulting, and a new-release email list.
+A single-page static site for the Selim Medical Press catalog: books, Udemy courses, free companion tools, consulting, and a new-release email list.
 
 Live address once published: https://abdu94-hash.github.io/selim-medical-press/
 
@@ -17,7 +17,7 @@ Live address once published: https://abdu94-hash.github.io/selim-medical-press/
 Everything you'll change lives in one block near the bottom of `index.html`, under `SITE SETTINGS`:
 
 - `BOOKS` — one entry per title. Set `status` to `"available"` or `"forthcoming"`. Put the book's own Amazon link in `amazon`; if it's empty the button says "Find on Amazon" and goes to your author page.
-- `COURSES` — name, price, one-line description, course link.
+- `COURSES` — name, `track` (pv, device, career or clinical), one-line description, Udemy link; add `soon: true` for a course not yet live.
 - `TOOLS` — the free companion tools.
 - `SETTINGS.mailerliteAction` — see below.
 
